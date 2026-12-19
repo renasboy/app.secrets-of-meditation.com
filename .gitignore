@@ -19,3 +19,4 @@ password
 
 # Local downloads and release artifacts
 DOWNLOADS/
+*.bundle

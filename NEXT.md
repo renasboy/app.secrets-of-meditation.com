@@ -1,13 +1,21 @@
-# After the recovery preview
+# Listening guide for 0.11.0
 
-The baseline is frozen for side-by-side testing. For the next iteration, verify the following proposals with the owner before changing the practice.
+The first on-device check is **Complete · 60 min · Detailed**, with AUM and chimes between exercises enabled. Confirm the previous volume levels remain after upgrading. On a fresh install the levels are 85% voice, 50% chime, 45% AUM and 35% background.
 
-- Use 85% voice, 50% chime, 45% AUM and **35% background** as fresh-install defaults. Preserve existing settings. The original listening test used 83%, 51%, 45% and 38%. No change requested to the soft voice onset.
-- Rename Focus Attention to Visualization in American English. Keep numeric section IDs, preset keys and guidance overrides stable.
-- Keep preparation as it is. In Detailed body scan, try “Allow any tension to dissolve” two or three seconds after the hips, shoulders, back, jaw and area around the eyes, where timing permits.
-- In Visualization, cue the rising light with each inhale. Use “below your navel,” “visualize the light rising” and “raise the light.” After reaching the crown, leave two or three seconds before “Now you are full of light energy,” then another two or three seconds before “Glowing.”
-- In Mind scan, say “There is no need to try to empty your mind” and “Continue quietly, at your own pace.” Keep the CarlosCarty sample. Test wider spacing on the last repetitions, plus one or two after quiet rest with several seconds of silence before the chime.
-- In Closing, raise the palms together. Invite three gentle forward bows of gratitude in a single sentence. Keep the final “Thank you.”
-- Recheck all three guidance levels at 15, 30, 45 and 60 minutes. Preserve the unmodified reference on the recovery tag. Update expected timings only for intended changes.
+| Elapsed time | What to listen for |
+| --- | --- |
+| 00:00–04:00 | Preparation and warm-up share a section, with the first chime at 04:00. |
+| 08:02, 09:32, 11:03, 15:35, 16:36 | “Allow any tension to dissolve” follows hips, back, shoulders, jaw and the area around the eyes. |
+| 18:30 | Breathing keeps its familiar pacing. |
+| 26:15 | Visualization begins. The light rises with each inhale, like water filling a glass. |
+| 32:37 and 32:43 | “Now you are full of light energy.” Then “Glowing.” |
+| 34:00 | Mind scan begins. Listen for “try to empty your mind” and “at your own pace.” |
+| 44:52–47:42 | Seven chants. The final two gaps between recordings widen to six and eight seconds. |
+| 47:42–57:00 | Quiet rest. The last two gentle AUMs begin at 57:00 and 57:30. |
+| 57:50–58:00 | Ten seconds of silence before the closing chime. |
+| 58:45 and 59:03 | Raise the palms together. One invitation leaves time for three bows. |
+| 59:48 and 59:57 | Open the eyes and hear “Thank you.” |
 
-The accompanying script draft in `notes/voice-draft.json` is separate from the app and from the historical production catalogue.
+The 15-minute practice keeps its short quiet rest. The 30-minute Detailed practice also keeps its quiet rest intact. The other 30-minute guidance levels have room for one additional chant. Both 45- and 60-minute Complete practices have room for two. A custom practice uses the actual Mind scan length to decide whether there is enough quiet time.
+
+See [the spoken lines](notes/voice-0.11.0.json) and [the listening matrix](ROADMAP.md).

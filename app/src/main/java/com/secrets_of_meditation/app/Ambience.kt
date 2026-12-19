@@ -34,3 +34,13 @@ fun natureEnvelope(elapsed:Long,remaining:Long):Float{
     return t*t*(3f-2f*t)
 }
 fun updatedNatureLevel(old:Int)=when(old){0->0;1->35;else->old.coerceIn(50,100)}
+
+// Older versions left the first three volumes unset until a slider was touched.
+// Retain those implicit levels on upgrade, including a deliberate mute.
+val freshMix = mapOf("volVoice" to 85, "volChime" to 50, "volAUM" to 45, "volBackground" to 35)
+fun missingVolumes(saved: Map<String, *>): Map<String, Int> {
+    if (saved.isEmpty()) return freshMix
+    return freshMix.filterKeys { it !in saved }.mapValues { (key, _) ->
+        if (key == "volBackground") 50 else 100
+    }
+}

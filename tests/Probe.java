@@ -6,6 +6,24 @@ import java.time.*;
 
 public class Probe {
     static boolean verbose;
+    static final Map<String,Long> duration = new HashMap<>();
+
+    static void validate(String name, long total, Plan plan) {
+        long end = 0;
+        String last = "";
+        for (Cue cue : plan.getEvents()) {
+            if (cue.getAt() < end)
+                throw new AssertionError(name + " " + last + " overlaps " + cue + " by " + (end - cue.getAt()));
+            long ms = duration.get(cue.getClip());
+            end = cue.getAt() + ms;
+            if (end > total && !(cue.getAt() == total && cue.getClip().equals("rin")))
+                throw new AssertionError(name + " overruns timer: " + cue);
+            if (cue.getClip().equals("aum") && !"AUM".equals(plan.getStages().entrySet().stream()
+                    .filter(e -> e.getKey() <= cue.getAt()).max(Map.Entry.comparingByKey()).orElseThrow().getValue()))
+                throw new AssertionError("Chant outside the AUM stage");
+            last = cue.getClip();
+        }
+    }
     static String fingerprint(Object value) throws Exception {
         String s = value.toString();
         if (verbose) return s;
@@ -16,6 +34,8 @@ public class Probe {
         var parts = SequenceKt.divide(min,recipe);
         Plan raw = TimelineKt.program(min, chant, guided, recipe, reverse, rules);
         Plan mixed = TimelineKt.softened(OptionsKt.withIntervals(raw,total,interval),total);
+        validate(name, total, raw);
+        validate(name, total, mixed);
         var ambient = AmbienceKt.soundWindows(mixed.getStages(),total,15,"");
         var specific = AmbienceKt.soundWindows(mixed.getStages(),total,5,"1,-1,3,7,0,9,15,0");
         System.out.println(name+" "+fingerprint(parts)+" "+fingerprint(raw)+" "+fingerprint(mixed)+" "+fingerprint(ambient)+" "+fingerprint(specific));
@@ -26,6 +46,10 @@ public class Probe {
         return rules;
     }
     public static void main(String[] args) throws Exception {
+        for (String line : java.nio.file.Files.readAllLines(java.nio.file.Path.of("build/checks/durations.txt"))) {
+            var fields = line.split(" ");
+            duration.put(fields[0], Long.parseLong(fields[1]));
+        }
         verbose = args.length>0;
         Recipe complete = new Recipe("2345",125,0,"");
         for (int m=15;m<=180;m++) {

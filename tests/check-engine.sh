@@ -7,10 +7,12 @@ src=build/local/app.jar
 test -f "$src" || { echo "Run ./build-local.sh first." >&2; exit 1; }
 out=build/checks
 mkdir -p "$out"
+python3 tests/durations.py > "$out/durations.txt"
 java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -Xlint:-options \
     -cp "$stdlib:$src" -d "$out" tests/Probe.java
 java -cp "$out:$stdlib:$src" Probe > "$out/plans.dat"
-echo "1bc781815bf9135b32c76b0f7be83f9b9580d162a8d869b85c8b8d4be80b5c5d  $out/plans.dat" | sha256sum --check
-echo "1528 plans, ambient levels and reminder calculations match 0.10.1."
-kotlinc -cp "$src" tests/ClockTest.kt -d "$out/clock.jar"
+echo "b6504bbec0279972bd4b95dc60d3e8e8d4d2ee64ed0e9f3308da51a0929943d1  $out/plans.dat" | sha256sum --check
+echo "1528 plans passed for 0.11.0, including clip lengths, ambient levels and reminders."
+kotlinc -cp "$src" tests/ClockTest.kt tests/ListeningTest.kt -d "$out/clock.jar"
 java -cp "$out/clock.jar:$stdlib:$src" ClockTestKt
+java -cp "$out/clock.jar:$stdlib:$src" ListeningTestKt

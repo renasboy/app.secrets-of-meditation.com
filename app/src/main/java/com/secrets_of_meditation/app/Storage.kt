@@ -65,3 +65,8 @@ class ReminderReceiver:BroadcastReceiver(){
             .setContentIntent(tap).setAutoCancel(true).setTimeoutAfter((r.lead+30)*60000L).build())
     }
 }
+
+fun SharedPreferences.volume(channel: String): Int {
+    val key = "vol$channel"
+    return getInt(key, freshMix.getValue(key))
+}

@@ -62,7 +62,19 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                     r.direction==1 || r.direction==3 && reverse->route.reversed()
                     else->route
                 }
-                path.forEachIndexed{i,name->say(27+(len-55)*i/path.size,"part_$name",.70f)}
+                fun scanAt(i:Int)=27+(len-55)*i/path.size
+                path.forEachIndexed{i,name->
+                    val at=scanAt(i)
+                    say(at,"part_$name",.70f)
+                    // Leave 2–3 seconds after the recorded body part and room after the reminder.
+                    val delay=when(name){
+                        "hips","back","shoulders","jaw"->4
+                        "brow"->5
+                        else->0
+                    }
+                    if(level==2 && delay>0 && scanAt(i+1)-at>=delay+5)
+                        say(at+delay,"tension_dissolve",.64f)
+                }
                 if(level>0)say(len-26,"whole_body")
                 say(len-18,"rest")
                 if(level==2)say(len-12,"warmth",.66f)
@@ -81,10 +93,20 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                     level>=1->"glow solar chest_light eyebrows top column"
                     else->"glow chest_light top column"
                 }.split(" ")
-                path.forEachIndexed{i,name->say(15+(len-15)*i/path.size,name,.67f)}
+                fun lightAt(i:Int)=15+(len-15)*i/path.size
+                path.forEachIndexed{i,name->
+                    val at=lightAt(i)
+                    say(at,name,.67f)
+                    if(name=="top" && level>0 && lightAt(i+1)-at>=17){
+                        // "top" lasts 4.8 s, "filled_light" lasts 3.0 s.
+                        say(at+7,"filled_light",.62f)
+                        say(at+13,"glowing",.59f)
+                    }
+                }
             }
             5->{
                 val n=if(chant)chantCount(m,len)else 0
+                // Keep the original guidance budget. Widen only the final two gaps.
                 val span=if(n==0)0 else n*24-4
                 val free=len-span
                 script("15 natural_flow 29 locate",.65f)
@@ -105,22 +127,36 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                 }
                 if(n>0){
                     val at=minOf(free-20,offset+maxOf(0,free-offset-35)/3)
+                    val stretch=minOf(6, maxOf(0,free-at-14))
                     stages[(start+at)*1000L]="AUM"
                     for(i in 0 until n){
                         val gain=when(minOf(i,n-1-i)){0->.25f;1->if(n==3)1f else .5f;else->1f}
-                        say(at+i*24,"aum",gain)
+                        val later=when(i){n-1->stretch;n-2->stretch/3;else->0}
+                        say(at+i*24+later,"aum",gain)
                     }
-                    stages[(start+at+span)*1000L]="Quiet rest"
+                    val rest=at+span+stretch
+                    stages[(start+rest)*1000L]="Quiet rest"
+                    // Protect a stretch of quiet before a soft reprise and the final 10 s.
+                    val reprise=when{
+                        m>=45 && len-rest>=115->2
+                        m>=30 && len-rest>=70->1
+                        else->0
+                    }
+                    if(reprise>0){
+                        val first=len-30*reprise
+                        stages[(start+first)*1000L]="AUM"
+                        if(reprise==2)say(first,"aum",.35f)
+                        say(len-30,"aum",if(reprise==2).18f else .22f)
+                        stages[(start+len-10)*1000L]="Quiet rest"
+                    }
                 }
             }
             6->{
                 say(14,"body",.63f)
                 if(level>0)say(23,"support",.65f)
                 say(36,"prepare_hands",.68f)
-                say(45,"lift_heart",.68f)
-                if(level>0)say(54,"gratitude",.66f)
-                if(level==2)script("63 bow_intro 74 upright 81 bow_two 88 upright 95 bow_three 101 upright",.68f)
-                else say(64,if(level==1)"bow_mid" else "bow_brief",.68f)
+                say(45,"closing_raise",.68f)
+                say(63,"closing_bows",.66f)
                 say(108,"open",.70f)
                 say(117,"thanks",.68f)
             }

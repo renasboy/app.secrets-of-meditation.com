@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0
+
+- Updated 14 spoken lines in Body scan, Visualization, Mind scan and Closing. Added space for three bows after one invitation. Preparation, Breathing and the final “Thank you” keep their original audio.
+- Renamed Focus Attention to Visualization and kept section ID 4. Added short tension reminders where Detailed body scans have room.
+- Spaced the last AUMs further apart. Longer Mind scans can end with one or two quieter repetitions and ten seconds of silence. The CarlosCarty sample is unchanged.
+- Set fresh-install levels to 85% voice, 50% chime, 45% AUM and 35% background. Kept existing choices, including muted channels.
+- Built from Kotlin with version code 25. Added the local release command, APK verification, recording isolation and automated timing and publishing tests.
+
 ## 0.10.2
 
 - The Android launcher displays **Meditation**. The full title remains **Secrets of Meditation**. The public APK uses version code 24 and the same preview certificate and application ID as build 23.

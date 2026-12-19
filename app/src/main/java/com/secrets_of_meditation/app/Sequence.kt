@@ -1,7 +1,7 @@
 package com.secrets_of_meditation.app
 
 // Persisted section IDs. Slot one belonged to warm-up before the 0.6 migration.
-val titles=listOf("Preparation","","Body scan","Breathing","Focus Attention","Mind scan","Closing","Silence","AUM")
+val titles=listOf("Preparation","","Body scan","Breathing","Visualization","Mind scan","Closing","Silence","AUM")
 val directions=listOf("Toes to head","Head to toes","Both directions","Alternate each session")
 data class Recipe(var order:String="2345", var mask:Int=125,var direction:Int=0,var manual:String=""){
     fun enabled(i:Int)=mask and (1 shl i)!=0

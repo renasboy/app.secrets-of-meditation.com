@@ -63,9 +63,10 @@ class Main : Activity() {
     }
 
     private fun migratePreferences() {
-        if (!prefs.getBoolean("mix096", false)) {
-            val old = prefs.getInt("volBackground", 45)
-            prefs.edit().putInt("volBackground", updatedNatureLevel(old)).putBoolean("mix096", true).apply()
+        if (!prefs.getBoolean("mix0110", false)) {
+            val edit = prefs.edit()
+            missingVolumes(prefs.all).forEach { (key, value) -> edit.putInt(key, value) }
+            edit.putBoolean("mix0110", true).putBoolean("mix096", true).apply()
         }
         if (!prefs.getBoolean("defaults08", false)) {
             val edit = prefs.edit().putBoolean("defaults08", true)
@@ -172,8 +173,8 @@ class Main : Activity() {
     }
 
     private fun previewGain() = if (sampleKey in nature)
-        natureGain(sampleKey, prefs.getInt("volBackground", 50))
-    else prefs.getInt("vol$sampleKey", 100) / 100f
+        natureGain(sampleKey, prefs.volume("Background"))
+    else prefs.volume(sampleKey) / 100f
 
     private fun stopSample() {
         temporary = false
@@ -269,8 +270,10 @@ class Main : Activity() {
                 if (j.has("bg") || j.has("bgParts")) Practice.live?.configureBackground()
                 if (j.has("volBackground") || j.has("volVoice") || j.has("volChime") || j.has("volAUM")) {
                     Practice.live?.refreshVolume()
-                    val v = previewGain()
-                    sample?.setVolume(v, v)
+                    sample?.let { player ->
+                        val v = previewGain()
+                        player.setVolume(v, v)
+                    }
                 }
             }
         }

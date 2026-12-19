@@ -1,14 +1,14 @@
 # Secrets of Meditation
 
-**0.10.2** · Android · [GNU GPL v3](COPYING)
+**0.11.0** · Android · [GNU GPL v3](COPYING)
 
 An offline guided meditation timer with customizable practices, reminders and a silent timer. Free of charge, without accounts, ads or tracking.
 
 ## Installation
 
-The release file is `app.secrets-of-meditation.com-0.10.2.apk`. Install it on Android 8.0 or later. Look for **Meditation** in the launcher. Settings and practice data stay on the device.
+The release file is `app.secrets-of-meditation.com-0.11.0.apk`. Install it on Android 8.0 or later. Look for **Meditation** in the launcher. Settings and practice data stay on the device.
 
-Build 24 updates the earlier build 23 of 0.10.2 in place. Both use `com.secrets_of_meditation.app.restore` and the same preview certificate. Install over the existing copy to keep its data. The older 0.10.1 installation has a different application ID, `com.secrets_of_meditation.app.preview`. If both are installed, check the version in Settings → About before removing either. Removing an installation can erase its local records.
+Build 25 uses the 0.10.2 application ID and preview certificate. Install over 0.10.2 to keep saved practices, volumes and reminders. A fresh install starts at 85% voice, 50% chime, 45% AUM and 35% background. The old 0.10.1 preview is a separate installation.
 
 ## Project guide
 
@@ -18,40 +18,45 @@ Build 24 updates the earlier build 23 of 0.10.2 in place. Both use `com.secrets_
 
 ## Exchanging updates
 
-GitHub hosts the source at [renasboy/app.secrets-of-meditation.com](https://github.com/renasboy/app.secrets-of-meditation.com). A full Git bundle is an offline copy. Start from the release tag for a matching build. Keep APKs and bundles in the local `DOWNLOADS/` directory, which Git ignores.
+Test the signed candidate on a phone first. After approval, the maintainer receives a Git bundle with a lightweight version tag on its main commit. Keep the bundle and the tested APK together in the ignored `DOWNLOADS/` directory. For example, 0.11.0 uses `app.secrets-of-meditation.com-0.11.0.bundle` and `app.secrets-of-meditation.com-0.11.0.apk`.
 
-To make a standalone backup of the current release from a checkout on `main`, include its branch, HEAD and version tag. Git bundles include committed history. Check the history for private material before sharing.
+### First use from 0.10.2
 
-```bash
-mkdir -p DOWNLOADS
-git bundle create DOWNLOADS/app.secrets-of-meditation.com-0.10.2.bundle main HEAD refs/tags/v0.10.2
-git bundle verify DOWNLOADS/app.secrets-of-meditation.com-0.10.2.bundle
-```
-
-For later updates from a shared base, run the following from a clean main branch. Substitute the next release filename. This leaves tags and the origin remote alone.
+In a clean checkout of main, import the approved bundle once to get the new script. Inspect the changes before running the publisher.
 
 ```bash
-update=./DOWNLOADS/app.secrets-of-meditation.com-0.11.0.bundle
-git bundle verify "$update" &&
-git fetch --no-tags "$update" main &&
+bundle=./DOWNLOADS/app.secrets-of-meditation.com-0.11.0.bundle
+git bundle verify "$bundle" &&
+git fetch --no-tags "$bundle" main &&
 git log --oneline HEAD..FETCH_HEAD &&
 git merge --ff-only FETCH_HEAD
 ```
 
-If the fast-forward fails, inspect the differing histories with `git log --oneline --left-right HEAD...FETCH_HEAD`. Check the release tag before publishing it. See [Git bundles](https://git-scm.com/docs/git-bundle).
+### Publishing an approved version
 
-## Two ways to rebuild
+Use Git, Python 3 and GitHub CLI. Authenticate once with `gh auth login` and make sure Git can push to origin. Leave the **Prepare release** workflow enabled. A local check with `./release.sh 0.11.0 --dry-run` verifies the bundle and APK without moving branches or tags or contacting GitHub.
 
-- **Preservation build** reproduces the app delivered as 0.10.2. The original compiled program is in `bootstrap/classes.dex`. UI and audio come from `app/src/main/assets`. The Android resource table retains its original IDs. The manifest retains the original launcher label and updates the application ID and version. Kotlin edits do not affect this build.
-- **Editable build** uses the reconstructed Kotlin in `app/src/main/java`. Use this for future development. The Kotlin was reconstructed from the supplied APK and the older 0.5.1 project. It is a working reconstruction. The original Kotlin files were unavailable. The UI, icons and audio are the recovered assets. The app classes in `reference/` retain the disassembled 0.10.1 code for comparison. See [verification](VERIFICATION.md) for what has been tested.
+For a real release, run one command from main with the approved version number.
+
+```bash
+./release.sh 0.11.0
+```
+
+The script fast-forwards main and pushes main and the approval tag together. Actions prepares the draft and notes. The script waits, uploads the exact signed APK, downloads the asset for a size and SHA-256 check, and publishes only after verification. Versions beginning with 0 are marked as prereleases. The script prints the public link after GitHub confirms publication. Signing stays separate. Only Git history, the tag and the approved APK are sent.
+
+If interrupted, rerun the same command. Matching uploads are reused. The script stops on a conflicting asset, mismatched tag, checksum failure or diverging history. Check Actions if no draft appears within five minutes. To recreate a missing draft after a failed run, dispatch **Prepare release** on main with the existing tag as input.
+
+For later versions the script also imports the new approved bundle, so the first-use commands can be skipped.
+
+## Build from Kotlin
+
+Use `app/src/main/java` for current development. The Kotlin was reconstructed from a working APK and an earlier source snapshot. The disassembled 0.10.1 code in `reference/` and the preservation tools in `bootstrap/` are historical. Reproduce the old build only from the `v0.10.2` checkout. The command-line build uses the current sources and bundled audio.
 
 The application is offline. The development tools can need downloads. For the command-line builds on Linux use JDK 21, Python 3, Android platform 35 and Build Tools 35 with `aapt2`, `zipalign` and `apksigner` on PATH. The editable build also requires Kotlin 2.1.20 and a compatible D8. D8 8.9.35 was used for verification. A separate R8 jar overrides the SDK's D8 when R8_JAR is set. Use absolute paths.
 
 ```bash
 export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
 export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
-mkdir -p build
-python3 bootstrap/repack.py "$ANDROID_JAR" build/preserved-unsigned.apk
 ```
 
 For the editable build, set R8_JAR to the location of [the tested R8 jar](https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.9.35/r8-8.9.35.jar) if needed. The jar's SHA-256 is `204b2fc2b0f4e888dc0ef748b58090def1bf4185068d36abbb94841dbc7107a8`. Then run the following.
@@ -59,13 +64,15 @@ For the editable build, set R8_JAR to the location of [the tested R8 jar](https:
 ```bash
 ./build-local.sh
 ./tests/check-engine.sh
+node tests/settings.cjs
+python3 tests/test_release.py -v
 ```
 
-This produces `build/local/editable-unsigned.apk`. Gradle files are included for Android Studio. The debug build adds a further `.dev` suffix for independent development. The Gradle path was not tested during recovery.
+The build produces `build/local/editable-unsigned.apk`. The two additional test commands use Node and Python 3.11+ respectively. Publishing tests use temporary local Git repositories and a simulated GitHub API. Gradle files are included for Android Studio. The debug build adds a further `.dev` suffix for independent development. The Gradle path was not tested during recovery.
 
 ## Keep the preview key private
 
-The separate file `Meditation-Preview-Key.tar.gz.age` contains a PKCS#12 keystore (alias `recovery`) and its generated password. Keep a second copy of this encrypted file and a secure backup of the matching SSH private key. The encrypted backup requires the private key for the specific SSH public key supplied during recovery. The public key fingerprint is `SHA256:lz5Z0nCCaybB1DSI9P+bZ/AJ+Sx6ik4SfQEgqrHgCfM`. Neither the private SSH key nor decrypted signing material belongs in a chat, a Git repository or a shared folder.
+The separate file `Meditation-Preview-Key.tar.gz.age` contains a PKCS#12 keystore (alias `recovery`) and its generated password. Keep a second copy of this encrypted file and a secure backup of the matching SSH private key. The encrypted backup requires the private key for the specific SSH public key supplied during recovery. Neither the private SSH key nor decrypted signing material belongs in a chat, a Git repository or a shared folder.
 
 With [age](https://github.com/FiloSottile/age) and JDK keytool installed, this optional local check uses a temporary private directory and removes its extracted files on exit. Substitute the corresponding private key path if different.
 
@@ -100,6 +107,14 @@ The project code is licensed under the [GNU General Public License, version 3](C
 
 The AUM recording by CarlosCarty is adapted under Creative Commons Attribution 4.0. See the [recording credit and modifications](AUM-Credits.txt). Other recordings and third-party components retain their applicable licenses. The complete third-party rights inventory still needs review before wider distribution.
 
-The older desktop narration files under `tools/` are included as a reference. Their catalogue predates 0.10.1 and does not cover every final clip. Building either app uses the recovered Ogg files directly. The optional generator uses Bella 30%, Nicole 70%, speed 0.78.
+## Voice recordings
 
-The proposed changes from the first hour-long Detailed session are saved as [next-session notes](NEXT.md). They have no effect on 0.10.2.
+The app plays bundled Ogg Opus clips. The optional Linux desktop generator blends Bella 30% and Nicole 70% at speed 0.78. See [the revised lines](notes/voice-0.11.0.json) and [listening notes](NEXT.md). The historical catalogue in tools predates 0.10.1 and covers only part of the narration.
+
+Use a Python 3.11+ environment with `tools/requirements.txt` installed and libseccomp available. Obtain the two model files listed in `tools/models.py` from its model release URL before rendering. The generator verifies their checksums, blocks socket access before loading the voice libraries and disables runtime telemetry. It exits if it cannot apply the filter.
+
+```bash
+python3 tools/generate.py tools/models notes/voice-0.11.0.json
+```
+
+Output goes to `tools/clips/`. Existing WAVs are skipped. Move any previous takes aside before a new recording. Encode each accepted take as mono Opus using FFmpeg with `-ar 24000 -c:a libopus -application voip -b:a 32k -vbr on -map_metadata -1`. Recheck spacing against the actual encoded durations.

@@ -24,11 +24,12 @@ const check=on=>`<span class="check ${on?'on':''}">${on?I('ok',17):''}</span>`
 const toggle=on=>`<span class="switch ${on?'on':''}"><i></i></span>`
 const dots=n=>'<span class="dots">'+[0,1,2].map(i=>'<i class="'+(i<=n?'full':'')+'"></i>').join('')+'</span>'
 const footer=(t,f)=>'<footer>'+B(f,t,'cta')+'</footer>'
-const names=['Preparation','','Body scan','Breathing','Focus Attention','Mind scan','Closing','Silence'],levels=['Minimal','Moderate','Detailed'],dirs=['Toes to head','Head to toes','Both directions','Alternate each session'],policies=['Manual','Ask first','Automatic'],days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+const names=['Preparation','','Body scan','Breathing','Visualization','Mind scan','Closing','Silence'],levels=['Minimal','Moderate','Detailed'],dirs=['Toes to head','Head to toes','Both directions','Alternate each session'],policies=['Manual','Ask first','Automatic'],days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
 const pad=n=>String(n).padStart(2,'0'),time=n=>pad(Math.floor(n/60))+':'+pad(n%60),len=n=>n%60?time(n):n/60+' min'
 const act=(c,v='')=>Native.action(c,String(v))
 let p,screenId='home',trail=[],d,parts,pair,session,drag,editId,alarm,preview='',focusBefore,returnSheet,starting=false
-function read(){p=Object.assign({minutes:30,guided:true,theme:0,opening:1,guidance:2,policy:1,interval:0,total:0,progress:0},JSON.parse(Native.read()));document.body.classList.toggle('light',!p.dark)}
+const initialVolumes={volVoice:85,volChime:50,volAUM:45,volBackground:35}
+function read(){p=Object.assign({},initialVolumes,{minutes:30,guided:true,theme:0,opening:1,guidance:2,policy:1,interval:0,total:0,progress:0},JSON.parse(Native.read()));document.body.classList.toggle('light',!p.dark)}
 function save(obj){Native.save(JSON.stringify(obj));read()}
 function hide(){if(modal.hidden)return;if($('#natureRows'))act('sample');modal.hidden=true;modal.innerHTML='';main.inert=false;document.body.style.overflow='';if(focusBefore&&focusBefore.isConnected)focusBefore.focus({preventScroll:true});returnSheet=null;revealSession()}
 function sheet(title,body,ret=null,action=''){
@@ -246,7 +247,8 @@ function paint(){
  let s=session,el=$('.ring'),t=drag==null?s.t:drag,frac=t/s.total
  let n=Math.ceil((s.total-t)/1000)
  $('#clock').textContent=time(n);$('#clock').style.fontSize=n>=6000?'min(17vw,80px)':''
- const stage=s.stages.filter(a=>a[0]<=t).slice(-1)[0]?.[1]||'Meditation'
+ const incomingStage=s.stages.filter(a=>a[0]<=t).slice(-1)[0]?.[1]||'Meditation'
+ const stage=incomingStage==='Focus Attention'?'Visualization':incomingStage
  const id=stage==='AUM'||stage==='Quiet rest'?5:names.indexOf(stage)
  const guidance=s.guidanceLevels?.[id]??p.guidance
  const label=stage==='Silence'?'No guidance':levels[guidance]+' guidance'
@@ -457,13 +459,13 @@ function about(){
  <div class="thought">Silence is priceless.<br>It costs zero bytes.</div>
  <p>Created with love by<br><strong>Ego Programus and GPT-6.3 Astra</strong></p>
  </div>`+row('credits()','Sound credits','CarlosCarty')+
- '<p class="center imprint">GPLv3 · Version '+esc(p.version||'0.10.1')+'<br>Copyleft 🄯 '+new Date().getFullYear()+' · Ego Programus</p>'
+ '<p class="center imprint">GPLv3 · Version '+esc(p.version||'0.11.0')+'<br>Copyleft 🄯 '+new Date().getFullYear()+' · Ego Programus</p>'
 }
 function credits(){sheet('AUM · CarlosCarty','<p class="wrap">OM AUM MANTRA MALE CHANT Bb by CarlosCarty<br>https://freesound.org/people/CarlosCarty/sounds/522687/<br><br>Creative Commons Attribution 4.0<br>https://creativecommons.org/licenses/by/4.0/<br><br>Adapted for pitch, vowel tone, timing, stereo space, fades and Opus encoding.</p>'+footer('Done','hide()'))}
 const keys=['Voice','Chime','AUM']
 function sound(){
  preview=''
- return nav('Sound','',session?'Session':'Settings')+'<h3>Volume</h3>'+keys.map((k,i)=>`<div class="sound flex">${I(k,24,'var(--a)')}<div class="left"><div class="line">${k}<small id="v${i}">${p['vol'+k]??100}%</small></div><input type="range" min="0" max="100" aria-label="${k} volume" value="${p['vol'+k]??100}" oninput="volume(${i},+this.value)"></div>${B('listen('+i+')',I('play',15),'play','Preview '+k,'id="play'+i+'"')}</div>`).join('')+
+ return nav('Sound','',session?'Session':'Settings')+'<h3>Volume</h3>'+keys.map((k,i)=>`<div class="sound flex">${I(k,24,'var(--a)')}<div class="left"><div class="line">${k}<small id="v${i}">${p['vol'+k]??initialVolumes['vol'+k]}%</small></div><input type="range" min="0" max="100" aria-label="${k} volume" value="${p['vol'+k]??initialVolumes['vol'+k]}" oninput="volume(${i},+this.value)"></div>${B('listen('+i+')',I('play',15),'play','Preview '+k,'id="play'+i+'"')}</div>`).join('')+
  bgControl()+'<p class="minor">Drag a slider or tap play to preview.'+(session&&!session.paused?' Pause the session first.':'')+'</p><h3>Background</h3>'+soundRow(p.bg||0)+(session?'':row('intervals()','Interval chimes',bellName(p.interval),I('Chime')))+footer('Done','back()')
 }
 function volume(i,v){$('#v'+i).textContent=v+'%';let k='vol'+keys[i];p[k]=v;Native.save(JSON.stringify({[k]:v}))}
@@ -586,7 +588,7 @@ function acceptSounds(){
 }
 function previewNature(i){act('sample',preview===nature[i]?'':nature[i])}
 function bgControl(){
- const v=p.volBackground??50
+ const v=p.volBackground??initialVolumes.volBackground
  return '<div class="sound flex">'+I('Background',24,'var(--a)')+'<div class="left"><div class="line">Background<small id="bgValue">'+v+'%</small></div><input type="range" min="0" max="100" aria-label="Background volume" value="'+v+'" oninput="bgVolume(+this.value)"></div>'+B('previewNature('+nature.indexOf(selectedSounds(p.bg)[0])+')',I('play',16),'play','Preview background','id="bgPlay" '+(!p.bg||session&&!session.paused?'disabled':''))+'</div>'
 }
 function bgVolume(v){$('#bgValue').textContent=v+'%';p.volBackground=v;Native.save(JSON.stringify({volBackground:v}))}

@@ -51,5 +51,5 @@ jobs:
 
           {
             echo "Draft $version is ready."
-            printf 'Attach the signed file `app.secrets-of-meditation.com-%s.apk` and review the notes before publishing.\n' "$version"
+            printf 'The local release script will attach `app.secrets-of-meditation.com-%s.apk`, verify the upload and publish. If interrupted, rerun the same script.\n' "$version"
           } >> "$GITHUB_STEP_SUMMARY"

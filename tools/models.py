@@ -1,9 +1,7 @@
 """Render timed listening tests from complete utterances, entirely on the desktop."""
-import argparse
 import hashlib
 import json
 from pathlib import Path
-import urllib.request
 import wave
 import numpy as np
 from kokoro_onnx import Kokoro
@@ -16,20 +14,12 @@ FILES = {
 }
 RATE = 24000
 
-def assets(folder, offline=False):
-    folder.mkdir(parents=True, exist_ok=True)
+def assets(folder):
     for filename, digest in FILES.items():
         dest = folder / filename
-        if not dest.exists() and offline:
-            raise SystemExit(f'Missing {dest}. Run once without --offline.')
-        source = dest
-        if not dest.exists():
-            print('Downloading', filename, flush=True)
-            source = dest.with_suffix('.part')
-            urllib.request.urlretrieve(BASE + filename, source)
-        with source.open('rb') as f:
+        if not dest.is_file():
+            raise SystemExit(f'Missing {dest}. Obtain {BASE}{filename} before rendering.')
+        with dest.open('rb') as f:
             if hashlib.file_digest(f, 'sha256').hexdigest() != digest:
-                raise SystemExit(f'Checksum failed for {source}. Check the model files.')
-        if source != dest:
-            source.replace(dest)
+                raise SystemExit(f'Checksum failed for {dest}. Check the model files.')
         yield str(dest)

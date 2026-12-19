@@ -1,4 +1,22 @@
-# Recovery checks
+# Verification
+
+## 0.11.0 · build 25
+
+The candidate was built from Kotlin using the command-line build on the main branch based on `ff8961a`. The [file checksum](checksums/app.secrets-of-meditation.com-0.11.0.apk.sha256) identifies the signed APK.
+
+- Android v2 and v3 signatures and ZIP alignment passed. The preview certificate matches 0.10.2. The package is `com.secrets_of_meditation.app.restore`, the launcher label is **Meditation** and the manifest omits the internet permission.
+- All 141 Ogg Opus files extracted from the signed APK decoded with FFmpeg. Fourteen were replaced or added. The other 127 match the previous release, including the chime and AUM.
+- `./tests/check-engine.sh` checked 1528 practices against the actual audio durations. All cues fit without overlap, allowing a final bell at zero. Section lengths, silent plans, gain calculations and reminder results match the previous baseline. The signed DEX was translated for a second JVM run and returned identical results to the new Kotlin JAR. The twelve Complete listening plans, upgrade defaults and clock tests passed.
+- `node tests/settings.cjs` checked fresh volumes, saved values, mute and the Visualization guidance override. `tests/screens.cjs` compared 12 screens in each theme at 360 × 780 using simulated native data in Chromium. The packaged screens matched the source rendering.
+- `python3 tests/test_release.py -v` exercised a local Git remote and simulated GitHub responses. The tests cover draft and upload delays, interrupted uploads, mismatched downloads, conflicting assets, missing approval tags, dry runs and duplicate invocation. No live release was published during testing.
+
+Real-device update, listening and Android lifecycle tests remain open. See [the listening guide](NEXT.md). Live GitHub publication awaits approval.
+
+---
+
+The recovery notes below describe the historical version. Run its original tests from the `v0.10.2` checkout.
+
+## Recovery checks for 0.10.2
 
 ## Files
 

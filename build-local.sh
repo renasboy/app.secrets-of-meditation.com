@@ -14,7 +14,7 @@ mkdir "$tmp"/{classes,gen,dex}
 sed 's/<manifest /<manifest package="com.secrets_of_meditation.app.restore" /' "$src/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
 aapt2 compile --dir "$src/res" -o "$tmp/res.zip"
 aapt2 link -I "$ANDROID_JAR" --manifest "$tmp/AndroidManifest.xml" \
-    --min-sdk-version 26 --target-sdk-version 35 --version-code 24 --version-name 0.10.2 \
+    --min-sdk-version 26 --target-sdk-version 35 --version-code 25 --version-name 0.11.0 \
     --java "$tmp/gen" --custom-package com.secrets_of_meditation.app \
     -o "$tmp/package.apk" "$tmp/res.zip"
 java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -Xlint:-options \
@@ -26,15 +26,15 @@ if [[ -n "${R8_JAR:-}" ]]; then dexer=(java -cp "$R8_JAR" com.android.tools.r8.D
     "$tmp/classes/com/secrets_of_meditation/app/"*.class
 python3 - "$tmp" "$src" <<'PY'
 from pathlib import Path
-from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_STORED, ZIP_DEFLATED
 import sys
 tmp,src=map(Path,sys.argv[1:])
 with ZipFile(tmp/'package.apk','a') as z:
     for f in sorted((src/'assets').rglob('*')):
         if f.is_file():
-            z.write(f,f.relative_to(src).as_posix(),ZIP_STORED if f.suffix=='.ogg' else ZIP_DEFLATED)
+            z.writestr(ZipInfo(f.relative_to(src).as_posix()),f.read_bytes(),ZIP_STORED if f.suffix=='.ogg' else ZIP_DEFLATED)
     for f in sorted((tmp/'dex').glob('classes*.dex')):
-        z.write(f,f.name,ZIP_DEFLATED)
+        z.writestr(ZipInfo(f.name),f.read_bytes(),ZIP_DEFLATED)
 PY
 zipalign -f 4 "$tmp/package.apk" "$out/editable-unsigned.apk"
 zipalign -c 4 "$out/editable-unsigned.apk"

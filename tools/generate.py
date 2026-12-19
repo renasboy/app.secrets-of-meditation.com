@@ -1,6 +1,8 @@
-from models import *
+from offline import block_network
+block_network()
 import onnxruntime as rt
 rt.disable_telemetry_events()
+from models import ROOT, Path, assets, json, np, wave, Kokoro, RATE
 import sys
 opt=rt.SessionOptions()
 opt.intra_op_num_threads=3
@@ -9,7 +11,8 @@ model,voices=assets(folder)
 k=Kokoro.from_session(rt.InferenceSession(model,sess_options=opt,providers=['CPUExecutionProvider']),voices)
 (ROOT/'clips').mkdir(exist_ok=True)
 style=(.30*k.get_voice_style('af_bella')+.70*k.get_voice_style('af_nicole')).astype('float32')
-for key,text in json.loads((ROOT/'catalogue.json').read_text()).items():
+catalogue=Path(sys.argv[2]) if len(sys.argv)>2 else ROOT/'catalogue.json'
+for key,text in json.loads(catalogue.read_text()).items():
     target=ROOT/'clips'/(key+'.wav')
     if target.exists(): continue
     x,sr=k.create(text,voice=style,speed=.78,lang='en-us')

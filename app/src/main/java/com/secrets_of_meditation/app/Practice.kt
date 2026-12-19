@@ -134,15 +134,15 @@ class Practice:Service() {
             }
         }
         lastGain=natureEnvelope(t-ambientStart,w.end-t)
-        val v=natureGain(w.sound,prefs.getInt("volBackground",50))*lastGain
+        val v=natureGain(w.sound,prefs.volume("Background"))*lastGain
         ambient?.setVolume(v,v)
     }
     fun refreshVolume(){
-        val bg=lastGain*natureGain(ambientWindow?.sound.orEmpty(),prefs.getInt("volBackground",50))
+        val bg=lastGain*natureGain(ambientWindow?.sound.orEmpty(),prefs.volume("Background"))
         ambient?.setVolume(bg,bg)
         val cue=playing?:return
         val key=when(cue.clip){"rin"->"Chime";"aum"->"AUM";else->"Voice"}
-        val v=cue.volume*prefs.getInt("vol$key",100)/100f
+        val v=cue.volume*prefs.volume(key)/100f
         audio?.setVolume(v,v)
     }
 
@@ -155,7 +155,7 @@ class Practice:Service() {
             p.setAudioAttributes(attrs)
             assets.openFd(cue.clip+".ogg").use {p.setDataSource(it.fileDescriptor,it.startOffset,it.length)}
             val key=when(cue.clip){"rin"->"Chime";"aum"->"AUM";else->"Voice"}
-            val gain=cue.volume*prefs.getInt("vol$key",100)/100f
+            val gain=cue.volume*prefs.volume(key)/100f
             p.setVolume(gain,gain)
             p.setOnErrorListener { _,_,_->issue="Audio unavailable"; true }
             p.prepare()
