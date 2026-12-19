@@ -1,0 +1,154 @@
+package com.secrets_of_meditation.app
+
+data class Cue(val at:Long,val clip:String,val volume:Float)
+data class Plan(val stages:Map<Long,String>,val events:List<Cue>)
+fun dragDelta(from:Double,to:Double):Double{
+    val d=to-from
+    return when{ d>Math.PI->d-2*Math.PI; d< -Math.PI->d+2*Math.PI;else->d}
+}
+fun chantCount(m:Int,len:Int)=minOf(when{m<30->3;m<45->5;else->7},when{len<228->3;len<300->5;else->7})
+
+// Use seconds within a section. Stage transitions and Cue timestamps are in milliseconds.
+fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:IntArray):Plan{
+    if(!guided)return Plan(mapOf(0L to "Silence"),listOf(Cue(m*60000L,"rin",.48f)))
+    val stages=sortedMapOf<Long,String>()
+    val events=mutableListOf<Cue>()
+    var start=0
+    fun say(at:Int,name:String,gain:Float=.78f){events+=Cue((start+at)*1000L,name,gain)}
+    fun script(s:String,gain:Float=.78f){
+        for(pair in s.split(' ').chunked(2))say(pair[0].toInt(),pair[1],gain)
+    }
+    for(part in divide(m,r)){
+        val id=part.id
+        val len=part.seconds
+        val level=rule.getOrElse(id){0}
+        stages[start*1000L]=titles[id]
+        if(start>0)say(0,"rin",if(id==6).45f else .50f)
+        when(id){
+            0->{
+                val warm=len-111
+                if(len>=225 && level==2)script("2 quiet 16 pen 30 seat 45 posture 57 relax 71 eyes 81 leave 96 hurry 109 time")
+                else{
+                    if(level>0)say(2,"quiet")
+                    say(16,"seat")
+                    if(level>0)say(32,"relax")
+                    say(45,"eyes")
+                    say(warm-14,"time")
+                }
+                say(warm,"palms")
+                say(warm+7,"rub")
+                say(warm+20,"rub_face")
+                if(level==2)say(warm+27,"head")
+                say(warm+36,"rub_arms")
+                say(warm+44,"rub_body")
+                say(warm+56,"prepare_hands")
+                say(warm+66,"lift_heart")
+                say(warm+75,"throat_lift")
+                say(warm+83,"eye_lift")
+                say(warm+91,"crown_lift")
+                say(warm+99,"lower")
+            }
+            2->{
+                say(14,"first_scan")
+                val both=r.direction==2
+                val budget=(len-56)/(if(both)2 else 1)
+                val route=when{
+                    level==2 && budget>=270->"toes soles heels ankles calves knees thighs hips abdomen navel back blades chest shoulders upper elbows forearms wrists palms fingers fingertips neck jaw cheeks brow forehead crown"
+                    level>0 && budget>=117->"feet lower thighs hips abdomen back chest shoulders arms hands neck face crown"
+                    else->"feet legs abdomen chest arms hands head crown"
+                }.split(" ")
+                val path=when{
+                    both->route+route.reversed().drop(1)
+                    r.direction==1 || r.direction==3 && reverse->route.reversed()
+                    else->route
+                }
+                path.forEachIndexed{i,name->say(27+(len-55)*i/path.size,"part_$name",.70f)}
+                if(level>0)say(len-26,"whole_body")
+                say(len-18,"rest")
+                if(level==2)say(len-12,"warmth",.66f)
+            }
+            3->{
+                if(level==2 && len>=210)script("16 breathe 29 gentle_control 43 pace 65 invitation 75 and_out 106 longer 140 next 150 release 186 steady",.70f)
+                else{
+                    script("15 gentle_control 29 pace 48 invitation 58 and_out",.68f)
+                    if(level>0)say(89,"longer",.68f)
+                    if(level>0 && len>=160)say(133,"steady",.65f)
+                }
+            }
+            4->{
+                val path=when{
+                    level==2 && len>=225->"glow rise clear below solar chest_light neck_light eyebrows top column"
+                    level>=1->"glow solar chest_light eyebrows top column"
+                    else->"glow chest_light top column"
+                }.split(" ")
+                path.forEachIndexed{i,name->say(15+(len-15)*i/path.size,name,.67f)}
+            }
+            5->{
+                val n=if(chant)chantCount(m,len)else 0
+                val span=if(n==0)0 else n*24-4
+                val free=len-span
+                script("15 natural_flow 29 locate",.65f)
+                val offset=when{
+                    level==2 && free>=370->{
+                        script("47 belly_chest 60 nose_tip 78 choose 100 appear 111 past 124 future 145 wandering 161 empty 182 acknowledge 204 allow 224 present 256 noticed 287 paper 305 resume 339 quietly",.62f)
+                        358
+                    }
+                    level>0 && free>=175->{
+                        script("52 wandering 76 acknowledge 94 allow 115 present 138 quietly",.62f)
+                        155
+                    }
+                    else->{
+                        if(level>0)say(47,"wandering",.62f)
+                        say(65,"present",.62f)
+                        85
+                    }
+                }
+                if(n>0){
+                    val at=minOf(free-20,offset+maxOf(0,free-offset-35)/3)
+                    stages[(start+at)*1000L]="AUM"
+                    for(i in 0 until n){
+                        val gain=when(minOf(i,n-1-i)){0->.25f;1->if(n==3)1f else .5f;else->1f}
+                        say(at+i*24,"aum",gain)
+                    }
+                    stages[(start+at+span)*1000L]="Quiet rest"
+                }
+            }
+            6->{
+                say(14,"body",.63f)
+                if(level>0)say(23,"support",.65f)
+                say(36,"prepare_hands",.68f)
+                say(45,"lift_heart",.68f)
+                if(level>0)say(54,"gratitude",.66f)
+                if(level==2)script("63 bow_intro 74 upright 81 bow_two 88 upright 95 bow_three 101 upright",.68f)
+                else say(64,if(level==1)"bow_mid" else "bow_brief",.68f)
+                say(108,"open",.70f)
+                say(117,"thanks",.68f)
+            }
+        }
+        start+=len
+    }
+    if(!r.enabled(6))say(0,"rin",.48f)
+    return Plan(stages,events)
+}
+
+fun Plan.softened(total:Long):Plan{
+    if(stages.size==1 && stages.values.firstOrNull()=="Silence")return this
+    var prev:Long?=null
+    val closing=stages.entries.find{it.value=="Closing"}?.key?:total
+    return copy(events=events.map{cue->
+        val gap=prev?.let{cue.at-it}?:0L
+        prev=cue.at
+        val quiet=((gap-30000)/90000f).coerceIn(0f,1f)
+        val f=(cue.at.toFloat()/total).coerceIn(0f,1f)
+        val progress=f*f*(3-2*f)
+        val factor=when(cue.clip){
+            "aum"->1f
+            "rin"->1f-.08f*progress-.2f*quiet
+            else->{
+                val recovery=if(closing<total)((cue.at-closing).toFloat()/(total-closing)).coerceIn(0f,1f)else 0f
+                (1f-.18f*quiet)*(1f-.16f*progress+.1f*recovery)
+            }
+        }
+        cue.copy(volume=cue.volume*factor)
+    })
+}
