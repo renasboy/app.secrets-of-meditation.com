@@ -1,0 +1,10 @@
+# From outside to inside
+
+Use the [spoken text](NARRATION.md) for precise prompts and the [time-indexed plans](plans/README.md) to understand their spacing. Exercises can be selected individually and rearranged. Keep section openings independent.
+
+1. **Preparation** includes warm-up. A quiet place, comfortable seat, relaxed upright posture, eyes closed. No prescribed cross-legged pose. Give time to rub the palms, warm face, arms and torso, then raise joined palms from navel through chest, throat and eye level toward the crown. Never hurry. A notepad is optional.
+2. **Body scan** moves toes to crown, crown to toes, both directions or alternating each session. Prioritize major areas and continuity through the arms. Detailed adds fine areas when there is time. A short release cue may follow hips, back, shoulders, jaw and the area around the eyes. Rest and notice warmth or energy without demanding a sensation.
+3. **Breathing** is gently controlled at a comfortable personal pace. Invite an inhalation, a brief comfortable pause, and a longer exhalation. Allow several cycles. No mandatory ratios, countdowns or rapid repeated commands. The recording guides rather than synchronizes every breath.
+4. **Visualization** moves a glow upward from contact with the seat. The longer path includes below the navel, navel, chest, throat, between the eyebrows and crown. Imagine the spine filling like a glass with each inhale. This is imagery, with no doctrinal terms or required sensations. Let “Glowing” stand alone.
+5. **Mind scan** begins with natural breathing even if it is the only exercise. Notice where the breath is easiest to feel. Acknowledge past or future thoughts, allow them to dissolve and return to the present. A recurring concern may be written down immediately. Distraction itself is practice. Never demand an empty mind. Leave quiet rest.
+6. **Closing** begins after the transition chime. Reconnect with the whole body. Raise joined palms to the chest. One invitation leaves time to bow three times in gratitude. Open the eyes and finish with “Thank you.” Leave 00:00 visible. No time-of-day greeting or further chime.

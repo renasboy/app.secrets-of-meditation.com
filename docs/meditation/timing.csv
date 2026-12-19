@@ -1,0 +1,908 @@
+minutes,level,elapsed_s,remaining_s,stage,clip,gain_before_slider
+15,Minimal,16,884,Preparation,seat,0.779883
+15,Minimal,45,855,Preparation,eyes,0.7790952
+15,Minimal,55,845,Preparation,time,0.77865875
+15,Minimal,69,831,Preparation,palms,0.7779118
+15,Minimal,76,824,Preparation,rub,0.7774805
+15,Minimal,89,811,Preparation,rub_face,0.7765801
+15,Minimal,105,795,Preparation,rub_arms,0.7753003
+15,Minimal,113,787,Preparation,rub_body,0.77459186
+15,Minimal,125,775,Preparation,prepare_hands,0.77344644
+15,Minimal,135,765,Preparation,lift_heart,0.7724184
+15,Minimal,144,756,Preparation,throat_lift,0.7714377
+15,Minimal,152,748,Preparation,eye_lift,0.7705232
+15,Minimal,160,740,Preparation,crown_lift,0.76956946
+15,Minimal,168,732,Preparation,lower,0.7685777
+15,Minimal,180,720,Body scan,rin,0.49584
+15,Minimal,194,706,Body scan,first_scan,0.7651037
+15,Minimal,207,693,Body scan,part_feet,0.684951
+15,Minimal,222,678,Body scan,part_legs,0.68291813
+15,Minimal,238,662,Body scan,part_abdomen,0.68064564
+15,Minimal,253,647,Body scan,part_chest,0.6784241
+15,Minimal,269,631,Body scan,part_arms,0.67596465
+15,Minimal,285,615,Body scan,part_hands,0.6734197
+15,Minimal,300,600,Body scan,part_head,0.6709629
+15,Minimal,316,584,Body scan,part_crown,0.668274
+15,Minimal,342,558,Body scan,rest,0.73963267
+15,Minimal,360,540,Breathing,rin,0.48592
+15,Minimal,375,525,Breathing,gentle_control,0.6390741
+15,Minimal,389,511,Breathing,pace,0.6365936
+15,Minimal,408,492,Breathing,invitation,0.6331939
+15,Minimal,418,482,Breathing,and_out,0.6313929
+15,Minimal,480,420,Visualization,rin,0.44244742
+15,Minimal,495,405,Visualization,glow,0.6083868
+15,Minimal,521,379,Visualization,chest_light,0.60381997
+15,Minimal,547,353,Visualization,top,0.5993378
+15,Minimal,573,327,Visualization,column,0.5949713
+15,Minimal,600,300,Mind scan,rin,0.47037038
+15,Minimal,615,285,Mind scan,natural_flow,0.5706817
+15,Minimal,629,271,Mind scan,locate,0.5686097
+15,Minimal,665,235,Mind scan,present,0.5311074
+15,Minimal,685,215,AUM,aum,0.25
+15,Minimal,711,189,AUM,aum,1.0
+15,Minimal,739,161,AUM,aum,0.25
+15,Minimal,780,120,Closing,rin,0.40474933
+15,Minimal,794,106,Closing,body,0.5404154
+15,Minimal,816,84,Closing,prepare_hands,0.5942664
+15,Minimal,825,75,Closing,closing_raise,0.5988408
+15,Minimal,843,57,Closing,closing_bows,0.5902671
+15,Minimal,888,12,Closing,open,0.6315274
+15,Minimal,897,3,Closing,thanks,0.6375037
+15,Moderate,2,898,Preparation,quiet,0.7799981
+15,Moderate,16,884,Preparation,seat,0.779883
+15,Moderate,32,868,Preparation,relax,0.7795379
+15,Moderate,45,855,Preparation,eyes,0.7790952
+15,Moderate,55,845,Preparation,time,0.77865875
+15,Moderate,69,831,Preparation,palms,0.7779118
+15,Moderate,76,824,Preparation,rub,0.7774805
+15,Moderate,89,811,Preparation,rub_face,0.7765801
+15,Moderate,105,795,Preparation,rub_arms,0.7753003
+15,Moderate,113,787,Preparation,rub_body,0.77459186
+15,Moderate,125,775,Preparation,prepare_hands,0.77344644
+15,Moderate,135,765,Preparation,lift_heart,0.7724184
+15,Moderate,144,756,Preparation,throat_lift,0.7714377
+15,Moderate,152,748,Preparation,eye_lift,0.7705232
+15,Moderate,160,740,Preparation,crown_lift,0.76956946
+15,Moderate,168,732,Preparation,lower,0.7685777
+15,Moderate,180,720,Body scan,rin,0.49584
+15,Moderate,194,706,Body scan,first_scan,0.7651037
+15,Moderate,207,693,Body scan,part_feet,0.684951
+15,Moderate,216,684,Body scan,part_lower,0.683743
+15,Moderate,226,674,Body scan,part_thighs,0.68235976
+15,Moderate,235,665,Body scan,part_hips,0.68107957
+15,Moderate,245,655,Body scan,part_abdomen,0.6796195
+15,Moderate,255,645,Body scan,part_back,0.6781216
+15,Moderate,264,636,Body scan,part_chest,0.67674273
+15,Moderate,274,626,Body scan,part_shoulders,0.6751782
+15,Moderate,283,617,Body scan,part_arms,0.67374223
+15,Moderate,293,607,Body scan,part_hands,0.67211753
+15,Moderate,303,597,Body scan,part_neck,0.6704639
+15,Moderate,312,588,Body scan,part_face,0.66895247
+15,Moderate,322,578,Body scan,part_crown,0.66724896
+15,Moderate,334,566,Body scan,whole_body,0.74119353
+15,Moderate,342,558,Body scan,rest,0.73963267
+15,Moderate,360,540,Breathing,rin,0.48592
+15,Moderate,375,525,Breathing,gentle_control,0.6390741
+15,Moderate,389,511,Breathing,pace,0.6365936
+15,Moderate,408,492,Breathing,invitation,0.6331939
+15,Moderate,418,482,Breathing,and_out,0.6313929
+15,Moderate,449,451,Breathing,longer,0.6245298
+15,Moderate,480,420,Visualization,rin,0.47689185
+15,Moderate,495,405,Visualization,glow,0.6083868
+15,Moderate,512,388,Visualization,solar,0.60539275
+15,Moderate,530,370,Visualization,chest_light,0.6022573
+15,Moderate,547,353,Visualization,eyebrows,0.5993378
+15,Moderate,565,335,Visualization,top,0.59630066
+15,Moderate,572,328,Visualization,filled_light,0.55072355
+15,Moderate,578,322,Visualization,glowing,0.52320445
+15,Moderate,582,318,Visualization,column,0.59349245
+15,Moderate,600,300,Mind scan,rin,0.47037038
+15,Moderate,615,285,Mind scan,natural_flow,0.5706817
+15,Moderate,629,271,Mind scan,locate,0.5686097
+15,Moderate,647,253,Mind scan,wandering,0.5399101
+15,Moderate,665,235,Mind scan,present,0.5375581
+15,Moderate,685,215,AUM,aum,0.25
+15,Moderate,711,189,AUM,aum,1.0
+15,Moderate,739,161,AUM,aum,0.25
+15,Moderate,780,120,Closing,rin,0.40474933
+15,Moderate,794,106,Closing,body,0.5404154
+15,Moderate,803,97,Closing,support,0.5618221
+15,Moderate,816,84,Closing,prepare_hands,0.5942664
+15,Moderate,825,75,Closing,closing_raise,0.5988408
+15,Moderate,843,57,Closing,closing_bows,0.5902671
+15,Moderate,888,12,Closing,open,0.6315274
+15,Moderate,897,3,Closing,thanks,0.6375037
+15,Detailed,2,898,Preparation,quiet,0.7799981
+15,Detailed,16,884,Preparation,seat,0.779883
+15,Detailed,32,868,Preparation,relax,0.7795379
+15,Detailed,45,855,Preparation,eyes,0.7790952
+15,Detailed,55,845,Preparation,time,0.77865875
+15,Detailed,69,831,Preparation,palms,0.7779118
+15,Detailed,76,824,Preparation,rub,0.7774805
+15,Detailed,89,811,Preparation,rub_face,0.7765801
+15,Detailed,96,804,Preparation,head,0.77604306
+15,Detailed,105,795,Preparation,rub_arms,0.7753003
+15,Detailed,113,787,Preparation,rub_body,0.77459186
+15,Detailed,125,775,Preparation,prepare_hands,0.77344644
+15,Detailed,135,765,Preparation,lift_heart,0.7724184
+15,Detailed,144,756,Preparation,throat_lift,0.7714377
+15,Detailed,152,748,Preparation,eye_lift,0.7705232
+15,Detailed,160,740,Preparation,crown_lift,0.76956946
+15,Detailed,168,732,Preparation,lower,0.7685777
+15,Detailed,180,720,Body scan,rin,0.49584
+15,Detailed,194,706,Body scan,first_scan,0.7651037
+15,Detailed,207,693,Body scan,part_feet,0.684951
+15,Detailed,216,684,Body scan,part_lower,0.683743
+15,Detailed,226,674,Body scan,part_thighs,0.68235976
+15,Detailed,235,665,Body scan,part_hips,0.68107957
+15,Detailed,239,661,Body scan,tension_dissolve,0.6221716
+15,Detailed,245,655,Body scan,part_abdomen,0.6796195
+15,Detailed,255,645,Body scan,part_back,0.6781216
+15,Detailed,259,641,Body scan,tension_dissolve,0.61943984
+15,Detailed,264,636,Body scan,part_chest,0.67674273
+15,Detailed,274,626,Body scan,part_shoulders,0.6751782
+15,Detailed,278,622,Body scan,tension_dissolve,0.61672515
+15,Detailed,283,617,Body scan,part_arms,0.67374223
+15,Detailed,293,607,Body scan,part_hands,0.67211753
+15,Detailed,303,597,Body scan,part_neck,0.6704639
+15,Detailed,312,588,Body scan,part_face,0.66895247
+15,Detailed,322,578,Body scan,part_crown,0.66724896
+15,Detailed,334,566,Body scan,whole_body,0.74119353
+15,Detailed,342,558,Body scan,rest,0.73963267
+15,Detailed,348,552,Body scan,warmth,0.6248446
+15,Detailed,360,540,Breathing,rin,0.48592
+15,Detailed,375,525,Breathing,gentle_control,0.6390741
+15,Detailed,389,511,Breathing,pace,0.6365936
+15,Detailed,408,492,Breathing,invitation,0.6331939
+15,Detailed,418,482,Breathing,and_out,0.6313929
+15,Detailed,449,451,Breathing,longer,0.6245298
+15,Detailed,480,420,Visualization,rin,0.47689185
+15,Detailed,495,405,Visualization,glow,0.6083868
+15,Detailed,512,388,Visualization,solar,0.60539275
+15,Detailed,530,370,Visualization,chest_light,0.6022573
+15,Detailed,547,353,Visualization,eyebrows,0.5993378
+15,Detailed,565,335,Visualization,top,0.59630066
+15,Detailed,572,328,Visualization,filled_light,0.55072355
+15,Detailed,578,322,Visualization,glowing,0.52320445
+15,Detailed,582,318,Visualization,column,0.59349245
+15,Detailed,600,300,Mind scan,rin,0.47037038
+15,Detailed,615,285,Mind scan,natural_flow,0.5706817
+15,Detailed,629,271,Mind scan,locate,0.5686097
+15,Detailed,647,253,Mind scan,wandering,0.5399101
+15,Detailed,665,235,Mind scan,present,0.5375581
+15,Detailed,685,215,AUM,aum,0.25
+15,Detailed,711,189,AUM,aum,1.0
+15,Detailed,739,161,AUM,aum,0.25
+15,Detailed,780,120,Closing,rin,0.40474933
+15,Detailed,794,106,Closing,body,0.5404154
+15,Detailed,803,97,Closing,support,0.5618221
+15,Detailed,816,84,Closing,prepare_hands,0.5942664
+15,Detailed,825,75,Closing,closing_raise,0.5988408
+15,Detailed,843,57,Closing,closing_bows,0.5902671
+15,Detailed,888,12,Closing,open,0.6315274
+15,Detailed,897,3,Closing,thanks,0.6375037
+30,Minimal,16,1784,Preparation,seat,0.7799705
+30,Minimal,45,1755,Preparation,eyes,0.7797699
+30,Minimal,115,1685,Preparation,time,0.71625394
+30,Minimal,129,1671,Preparation,palms,0.7781689
+30,Minimal,136,1664,Preparation,rub,0.7779703
+30,Minimal,149,1651,Preparation,rub_face,0.7775761
+30,Minimal,165,1635,Preparation,rub_arms,0.7770462
+30,Minimal,173,1627,Preparation,rub_body,0.7767631
+30,Minimal,185,1615,Preparation,prepare_hands,0.77631605
+30,Minimal,195,1605,Preparation,lift_heart,0.7759233
+30,Minimal,204,1596,Preparation,throat_lift,0.77555436
+30,Minimal,212,1588,Preparation,eye_lift,0.7752142
+30,Minimal,220,1580,Preparation,crown_lift,0.77486277
+30,Minimal,228,1572,Preparation,lower,0.7745002
+30,Minimal,240,1560,Body scan,rin,0.4980563
+30,Minimal,254,1546,Body scan,first_scan,0.7732461
+30,Minimal,267,1533,Body scan,part_feet,0.6933381
+30,Minimal,312,1488,Body scan,part_legs,0.67033947
+30,Minimal,358,1442,Body scan,part_abdomen,0.6664401
+30,Minimal,403,1397,Body scan,part_chest,0.66510135
+30,Minimal,449,1351,Body scan,part_arms,0.6607277
+30,Minimal,495,1305,Body scan,part_hands,0.65751255
+30,Minimal,540,1260,Body scan,part_head,0.6555338
+30,Minimal,586,1214,Body scan,part_crown,0.6506098
+30,Minimal,642,1158,Body scan,rest,0.7050247
+30,Minimal,660,1140,Breathing,rin,0.48781037
+30,Minimal,675,1125,Breathing,gentle_control,0.645575
+30,Minimal,689,1111,Breathing,pace,0.64438015
+30,Minimal,708,1092,Breathing,invitation,0.64274395
+30,Minimal,718,1082,Breathing,and_out,0.6418764
+30,Minimal,900,900,Visualization,rin,0.38
+30,Minimal,915,885,Visualization,glow,0.61506015
+30,Minimal,971,829,Visualization,chest_light,0.57834685
+30,Minimal,1027,773,Visualization,top,0.57366323
+30,Minimal,1083,717,Visualization,column,0.5690629
+30,Minimal,1140,660,Mind scan,rin,0.44218963
+30,Minimal,1155,645,Mind scan,natural_flow,0.57649136
+30,Minimal,1169,631,Mind scan,locate,0.57538086
+30,Minimal,1205,595,Mind scan,present,0.53959805
+30,Minimal,1326,474,AUM,aum,0.25
+30,Minimal,1350,450,AUM,aum,0.5
+30,Minimal,1374,426,AUM,aum,1.0
+30,Minimal,1400,400,AUM,aum,0.5
+30,Minimal,1428,372,AUM,aum,0.25
+30,Minimal,1650,150,AUM,aum,0.22
+30,Minimal,1680,120,Closing,rin,0.41445866
+30,Minimal,1694,106,Closing,body,0.5375575
+30,Minimal,1716,84,Closing,prepare_hands,0.59228873
+30,Minimal,1725,75,Closing,closing_raise,0.59725094
+30,Minimal,1743,57,Closing,closing_bows,0.589361
+30,Minimal,1788,12,Closing,open,0.6314844
+30,Minimal,1797,3,Closing,thanks,0.63750094
+30,Moderate,2,1798,Preparation,quiet,0.7799995
+30,Moderate,16,1784,Preparation,seat,0.7799705
+30,Moderate,32,1768,Preparation,relax,0.779883
+30,Moderate,45,1755,Preparation,eyes,0.7797699
+30,Moderate,115,1685,Preparation,time,0.71625394
+30,Moderate,129,1671,Preparation,palms,0.7781689
+30,Moderate,136,1664,Preparation,rub,0.7779703
+30,Moderate,149,1651,Preparation,rub_face,0.7775761
+30,Moderate,165,1635,Preparation,rub_arms,0.7770462
+30,Moderate,173,1627,Preparation,rub_body,0.7767631
+30,Moderate,185,1615,Preparation,prepare_hands,0.77631605
+30,Moderate,195,1605,Preparation,lift_heart,0.7759233
+30,Moderate,204,1596,Preparation,throat_lift,0.77555436
+30,Moderate,212,1588,Preparation,eye_lift,0.7752142
+30,Moderate,220,1580,Preparation,crown_lift,0.77486277
+30,Moderate,228,1572,Preparation,lower,0.7745002
+30,Moderate,240,1560,Body scan,rin,0.4980563
+30,Moderate,254,1546,Body scan,first_scan,0.7732461
+30,Moderate,267,1533,Body scan,part_feet,0.6933381
+30,Moderate,295,1505,Body scan,part_lower,0.6919612
+30,Moderate,323,1477,Body scan,part_thighs,0.690475
+30,Moderate,351,1449,Body scan,part_hips,0.68888456
+30,Moderate,379,1421,Body scan,part_abdomen,0.6871949
+30,Moderate,407,1393,Body scan,part_back,0.6854111
+30,Moderate,435,1365,Body scan,part_chest,0.6835382
+30,Moderate,463,1337,Body scan,part_shoulders,0.6815813
+30,Moderate,491,1309,Body scan,part_arms,0.67954546
+30,Moderate,519,1281,Body scan,part_hands,0.6774357
+30,Moderate,547,1253,Body scan,part_neck,0.6752572
+30,Moderate,575,1225,Body scan,part_face,0.6730148
+30,Moderate,603,1197,Body scan,part_crown,0.6707138
+30,Moderate,634,1166,Body scan,whole_body,0.7429696
+30,Moderate,642,1158,Body scan,rest,0.743697
+30,Moderate,660,1140,Breathing,rin,0.48781037
+30,Moderate,675,1125,Breathing,gentle_control,0.645575
+30,Moderate,689,1111,Breathing,pace,0.64438015
+30,Moderate,708,1092,Breathing,invitation,0.64274395
+30,Moderate,718,1082,Breathing,and_out,0.6418764
+30,Moderate,749,1051,Breathing,longer,0.6378839
+30,Moderate,793,1007,Breathing,steady,0.5902272
+30,Moderate,900,900,Visualization,rin,0.39444444
+30,Moderate,915,885,Visualization,glow,0.61506015
+30,Moderate,952,848,Visualization,solar,0.6031952
+30,Moderate,990,810,Visualization,chest_light,0.5986526
+30,Moderate,1027,773,Visualization,eyebrows,0.5966582
+30,Moderate,1065,735,Visualization,top,0.5921959
+30,Moderate,1072,728,Visualization,filled_light,0.55635446
+30,Moderate,1078,722,Visualization,glowing,0.5289799
+30,Moderate,1102,698,Visualization,column,0.59865767
+30,Moderate,1140,660,Mind scan,rin,0.46330073
+30,Moderate,1155,645,Mind scan,natural_flow,0.57649136
+30,Moderate,1169,631,Mind scan,locate,0.57538086
+30,Moderate,1192,608,Mind scan,wandering,0.5471083
+30,Moderate,1216,584,Mind scan,acknowledge,0.5453508
+30,Moderate,1234,566,Mind scan,allow,0.5440569
+30,Moderate,1255,545,Mind scan,present,0.5425753
+30,Moderate,1278,522,Mind scan,quietly,0.5409894
+30,Moderate,1373,427,AUM,aum,0.25
+30,Moderate,1397,403,AUM,aum,0.5
+30,Moderate,1421,379,AUM,aum,1.0
+30,Moderate,1447,353,AUM,aum,0.5
+30,Moderate,1475,325,AUM,aum,0.25
+30,Moderate,1650,150,AUM,aum,0.22
+30,Moderate,1680,120,Closing,rin,0.41445866
+30,Moderate,1694,106,Closing,body,0.5375575
+30,Moderate,1703,97,Closing,support,0.55933183
+30,Moderate,1716,84,Closing,prepare_hands,0.59228873
+30,Moderate,1725,75,Closing,closing_raise,0.59725094
+30,Moderate,1743,57,Closing,closing_bows,0.589361
+30,Moderate,1788,12,Closing,open,0.6314844
+30,Moderate,1797,3,Closing,thanks,0.63750094
+30,Detailed,2,1798,Preparation,quiet,0.7799995
+30,Detailed,16,1784,Preparation,pen,0.7799705
+30,Detailed,30,1770,Preparation,seat,0.77989715
+30,Detailed,45,1755,Preparation,posture,0.7797699
+30,Detailed,57,1743,Preparation,relax,0.77963245
+30,Detailed,71,1729,Preparation,eyes,0.7794328
+30,Detailed,81,1719,Preparation,leave,0.77926457
+30,Detailed,96,1704,Preparation,hurry,0.77897286
+30,Detailed,109,1691,Preparation,time,0.7786825
+30,Detailed,129,1671,Preparation,palms,0.7781689
+30,Detailed,136,1664,Preparation,rub,0.7779703
+30,Detailed,149,1651,Preparation,rub_face,0.7775761
+30,Detailed,156,1644,Preparation,head,0.77735025
+30,Detailed,165,1635,Preparation,rub_arms,0.7770462
+30,Detailed,173,1627,Preparation,rub_body,0.7767631
+30,Detailed,185,1615,Preparation,prepare_hands,0.77631605
+30,Detailed,195,1605,Preparation,lift_heart,0.7759233
+30,Detailed,204,1596,Preparation,throat_lift,0.77555436
+30,Detailed,212,1588,Preparation,eye_lift,0.7752142
+30,Detailed,220,1580,Preparation,crown_lift,0.77486277
+30,Detailed,228,1572,Preparation,lower,0.7745002
+30,Detailed,240,1560,Body scan,rin,0.4980563
+30,Detailed,254,1546,Body scan,first_scan,0.7732461
+30,Detailed,267,1533,Body scan,part_toes,0.6933381
+30,Detailed,280,1520,Body scan,part_soles,0.6927128
+30,Detailed,294,1506,Body scan,part_heels,0.6920123
+30,Detailed,307,1493,Body scan,part_ankles,0.69133735
+30,Detailed,321,1479,Body scan,part_calves,0.69058466
+30,Detailed,334,1466,Body scan,part_knees,0.6898623
+30,Detailed,348,1452,Body scan,part_thighs,0.6890598
+30,Detailed,361,1439,Body scan,part_hips,0.6882922
+30,Detailed,365,1435,Body scan,tension_dissolve,0.6290759
+30,Detailed,375,1425,Body scan,part_abdomen,0.6874421
+30,Detailed,388,1412,Body scan,part_navel,0.6866315
+30,Detailed,402,1398,Body scan,part_back,0.6857363
+30,Detailed,406,1394,Body scan,tension_dissolve,0.6267212
+30,Detailed,415,1385,Body scan,part_blades,0.68488485
+30,Detailed,429,1371,Body scan,part_chest,0.6839468
+30,Detailed,442,1358,Body scan,part_shoulders,0.68305665
+30,Detailed,446,1354,Body scan,tension_dissolve,0.62425524
+30,Detailed,456,1344,Body scan,part_upper,0.6820781
+30,Detailed,469,1331,Body scan,part_elbows,0.6811515
+30,Detailed,483,1317,Body scan,part_forearms,0.6801349
+30,Detailed,496,1304,Body scan,part_wrists,0.679174
+30,Detailed,510,1290,Body scan,part_palms,0.6781216
+30,Detailed,523,1277,Body scan,part_fingers,0.6771286
+30,Detailed,537,1263,Body scan,part_fingertips,0.67604285
+30,Detailed,550,1250,Body scan,part_neck,0.67501986
+30,Detailed,564,1236,Body scan,part_jaw,0.673903
+30,Detailed,568,1232,Body scan,tension_dissolve,0.61584556
+30,Detailed,577,1223,Body scan,part_cheeks,0.67285234
+30,Detailed,591,1209,Body scan,part_brow,0.6717068
+30,Detailed,596,1204,Body scan,tension_dissolve,0.61375475
+30,Detailed,604,1196,Body scan,part_forehead,0.6706305
+30,Detailed,618,1182,Body scan,part_crown,0.6694586
+30,Detailed,634,1166,Body scan,whole_body,0.7444585
+30,Detailed,642,1158,Body scan,rest,0.743697
+30,Detailed,648,1152,Body scan,warmth,0.62879646
+30,Detailed,660,1140,Breathing,rin,0.48781037
+30,Detailed,676,1124,Breathing,breathe,0.66447496
+30,Detailed,689,1111,Breathing,gentle_control,0.6633325
+30,Detailed,703,1097,Breathing,pace,0.662093
+30,Detailed,725,1075,Breathing,invitation,0.66012746
+30,Detailed,735,1065,Breathing,and_out,0.65922743
+30,Detailed,766,1034,Breathing,longer,0.6551014
+30,Detailed,800,1000,Breathing,next,0.64806855
+30,Detailed,810,990,Breathing,release,0.652372
+30,Detailed,846,954,Breathing,steady,0.64124554
+30,Detailed,900,900,Visualization,rin,0.45333332
+30,Detailed,915,885,Visualization,glow,0.61506015
+30,Detailed,937,863,Visualization,rise,0.61309654
+30,Detailed,960,840,Visualization,clear,0.611048
+30,Detailed,982,818,Visualization,below,0.609095
+30,Detailed,1005,795,Visualization,solar,0.6070626
+30,Detailed,1027,773,Visualization,chest_light,0.60512996
+30,Detailed,1050,750,Visualization,neck_light,0.6031241
+30,Detailed,1072,728,Visualization,eyebrows,0.60122174
+30,Detailed,1095,705,Visualization,top,0.5992526
+30,Detailed,1102,698,Visualization,filled_light,0.5539817
+30,Detailed,1108,692,Visualization,glowing,0.52672863
+30,Detailed,1117,683,Visualization,column,0.5973903
+30,Detailed,1140,660,Mind scan,rin,0.47218964
+30,Detailed,1155,645,Mind scan,natural_flow,0.57649136
+30,Detailed,1169,631,Mind scan,locate,0.57538086
+30,Detailed,1187,613,Mind scan,belly_chest,0.54747885
+30,Detailed,1200,600,Mind scan,nose_tip,0.5465185
+30,Detailed,1218,582,Mind scan,choose,0.545206
+30,Detailed,1240,560,Mind scan,appear,0.5436304
+30,Detailed,1251,549,Mind scan,past,0.54285514
+30,Detailed,1264,536,Mind scan,future,0.54195005
+30,Detailed,1285,515,Mind scan,wandering,0.5405147
+30,Detailed,1301,499,Mind scan,empty,0.53944427
+30,Detailed,1322,478,Mind scan,acknowledge,0.5380713
+30,Detailed,1344,456,Mind scan,allow,0.53667367
+30,Detailed,1364,436,Mind scan,present,0.5354411
+30,Detailed,1396,404,Mind scan,noticed,0.53141433
+30,Detailed,1427,373,Mind scan,paper,0.5307502
+30,Detailed,1445,355,Mind scan,resume,0.5308537
+30,Detailed,1479,321,Mind scan,quietly,0.5249062
+30,Detailed,1508,292,AUM,aum,0.25
+30,Detailed,1532,268,AUM,aum,0.5
+30,Detailed,1556,244,AUM,aum,1.0
+30,Detailed,1582,218,AUM,aum,0.5
+30,Detailed,1610,190,AUM,aum,0.25
+30,Detailed,1680,120,Closing,rin,0.37445867
+30,Detailed,1694,106,Closing,body,0.5375575
+30,Detailed,1703,97,Closing,support,0.55933183
+30,Detailed,1716,84,Closing,prepare_hands,0.59228873
+30,Detailed,1725,75,Closing,closing_raise,0.59725094
+30,Detailed,1743,57,Closing,closing_bows,0.589361
+30,Detailed,1788,12,Closing,open,0.6314844
+30,Detailed,1797,3,Closing,thanks,0.63750094
+45,Minimal,16,2684,Preparation,seat,0.77998686
+45,Minimal,45,2655,Preparation,eyes,0.77989715
+45,Minimal,115,2585,Preparation,time,0.7169929
+45,Minimal,129,2571,Preparation,palms,0.77917254
+45,Minimal,136,2564,Preparation,rub,0.77908194
+45,Minimal,149,2551,Preparation,rub_face,0.7789017
+45,Minimal,165,2535,Preparation,rub_arms,0.77865875
+45,Minimal,173,2527,Preparation,rub_body,0.7785286
+45,Minimal,185,2515,Preparation,prepare_hands,0.7783226
+45,Minimal,195,2505,Preparation,lift_heart,0.7781411
+45,Minimal,204,2496,Preparation,throat_lift,0.7779703
+45,Minimal,212,2488,Preparation,eye_lift,0.77781254
+45,Minimal,220,2480,Preparation,crown_lift,0.7776493
+45,Minimal,228,2472,Preparation,lower,0.7774805
+45,Minimal,240,2460,Body scan,rin,0.49910805
+45,Minimal,254,2446,Body scan,first_scan,0.7768944
+45,Minimal,267,2433,Body scan,part_feet,0.6969309
+45,Minimal,340,2360,Body scan,part_legs,0.6353389
+45,Minimal,414,2286,Body scan,part_abdomen,0.6319319
+45,Minimal,488,2212,Body scan,part_chest,0.6295959
+45,Minimal,562,2138,Body scan,part_arms,0.62696594
+45,Minimal,635,2065,Body scan,part_hands,0.6254768
+45,Minimal,709,1991,Body scan,part_head,0.6209691
+45,Minimal,783,1917,Body scan,part_crown,0.61761147
+45,Minimal,867,1833,Body scan,rest,0.66869587
+45,Minimal,885,1815,Breathing,rin,0.48992467
+45,Minimal,900,1800,Breathing,gentle_control,0.6517926
+45,Minimal,914,1786,Breathing,pace,0.6510375
+45,Minimal,933,1767,Breathing,invitation,0.65000373
+45,Minimal,943,1757,Breathing,and_out,0.64945555
+45,Minimal,1237,1463,Visualization,rin,0.38250527
+45,Minimal,1252,1448,Visualization,glow,0.6222262
+45,Minimal,1336,1364,Visualization,chest_light,0.55057245
+45,Minimal,1420,1280,Visualization,top,0.5461135
+45,Minimal,1504,1196,Visualization,column,0.54168326
+45,Minimal,1589,1111,Mind scan,rin,0.41363326
+45,Minimal,1604,1096,Mind scan,natural_flow,0.5834976
+45,Minimal,1618,1082,Mind scan,locate,0.5827189
+45,Minimal,1654,1046,Mind scan,present,0.5472823
+45,Minimal,1909,791,AUM,aum,0.25
+45,Minimal,1933,767,AUM,aum,0.5
+45,Minimal,1957,743,AUM,aum,1.0
+45,Minimal,1981,719,AUM,aum,1.0
+45,Minimal,2005,695,AUM,aum,1.0
+45,Minimal,2031,669,AUM,aum,0.5
+45,Minimal,2059,641,AUM,aum,0.25
+45,Minimal,2520,180,AUM,aum,0.35
+45,Minimal,2550,150,AUM,aum,0.18
+45,Minimal,2580,120,Closing,rin,0.414207
+45,Minimal,2594,106,Closing,body,0.5370039
+45,Minimal,2616,84,Closing,prepare_hands,0.59190935
+45,Minimal,2625,75,Closing,closing_raise,0.5969472
+45,Minimal,2643,57,Closing,closing_bows,0.58918923
+45,Minimal,2688,12,Closing,open,0.6314764
+45,Minimal,2697,3,Closing,thanks,0.63750046
+45,Moderate,2,2698,Preparation,quiet,0.7799998
+45,Moderate,16,2684,Preparation,seat,0.77998686
+45,Moderate,32,2668,Preparation,relax,0.7799478
+45,Moderate,45,2655,Preparation,eyes,0.77989715
+45,Moderate,115,2585,Preparation,time,0.7169929
+45,Moderate,129,2571,Preparation,palms,0.77917254
+45,Moderate,136,2564,Preparation,rub,0.77908194
+45,Moderate,149,2551,Preparation,rub_face,0.7789017
+45,Moderate,165,2535,Preparation,rub_arms,0.77865875
+45,Moderate,173,2527,Preparation,rub_body,0.7785286
+45,Moderate,185,2515,Preparation,prepare_hands,0.7783226
+45,Moderate,195,2505,Preparation,lift_heart,0.7781411
+45,Moderate,204,2496,Preparation,throat_lift,0.7779703
+45,Moderate,212,2488,Preparation,eye_lift,0.77781254
+45,Moderate,220,2480,Preparation,crown_lift,0.7776493
+45,Moderate,228,2472,Preparation,lower,0.7774805
+45,Moderate,240,2460,Body scan,rin,0.49910805
+45,Moderate,254,2446,Body scan,first_scan,0.7768944
+45,Moderate,267,2433,Body scan,part_feet,0.6969309
+45,Moderate,312,2388,Body scan,part_lower,0.6749832
+45,Moderate,357,2343,Body scan,part_thighs,0.6738043
+45,Moderate,403,2297,Body scan,part_hips,0.67107505
+45,Moderate,448,2252,Body scan,part_abdomen,0.67101955
+45,Moderate,493,2207,Body scan,part_back,0.66945654
+45,Moderate,539,2161,Body scan,part_chest,0.66636324
+45,Moderate,584,2116,Body scan,part_shoulders,0.66595083
+45,Moderate,630,2070,Body scan,part_arms,0.66264665
+45,Moderate,675,2025,Body scan,part_hands,0.66202503
+45,Moderate,720,1980,Body scan,part_neck,0.65994376
+45,Moderate,766,1934,Body scan,part_face,0.6563728
+45,Moderate,811,1889,Body scan,part_crown,0.655483
+45,Moderate,859,1841,Body scan,whole_body,0.7231364
+45,Moderate,867,1833,Body scan,rest,0.74965906
+45,Moderate,885,1815,Breathing,rin,0.48992467
+45,Moderate,900,1800,Breathing,gentle_control,0.6517926
+45,Moderate,914,1786,Breathing,pace,0.6510375
+45,Moderate,933,1767,Breathing,invitation,0.65000373
+45,Moderate,943,1757,Breathing,and_out,0.64945555
+45,Moderate,974,1726,Breathing,longer,0.64644396
+45,Moderate,1018,1682,Breathing,steady,0.5995252
+45,Moderate,1237,1463,Visualization,rin,0.38250527
+45,Moderate,1252,1448,Visualization,glow,0.6222262
+45,Moderate,1308,1392,Visualization,solar,0.58671767
+45,Moderate,1364,1336,Visualization,chest_light,0.58355683
+45,Moderate,1420,1280,Visualization,eyebrows,0.5803987
+45,Moderate,1476,1224,Visualization,top,0.5772541
+45,Moderate,1483,1217,Visualization,filled_light,0.5630939
+45,Moderate,1489,1211,Visualization,glowing,0.53553593
+45,Moderate,1532,1168,Visualization,column,0.5898803
+45,Moderate,1589,1111,Mind scan,rin,0.44474438
+45,Moderate,1604,1096,Mind scan,natural_flow,0.5834976
+45,Moderate,1618,1082,Mind scan,locate,0.5827189
+45,Moderate,1641,1059,Mind scan,wandering,0.5546111
+45,Moderate,1665,1035,Mind scan,acknowledge,0.55335504
+45,Moderate,1683,1017,Mind scan,allow,0.5524202
+45,Moderate,1704,996,Mind scan,present,0.55133784
+45,Moderate,1727,973,Mind scan,quietly,0.5501632
+45,Moderate,1956,744,AUM,aum,0.25
+45,Moderate,1980,720,AUM,aum,0.5
+45,Moderate,2004,696,AUM,aum,1.0
+45,Moderate,2028,672,AUM,aum,1.0
+45,Moderate,2052,648,AUM,aum,1.0
+45,Moderate,2078,622,AUM,aum,0.5
+45,Moderate,2106,594,AUM,aum,0.25
+45,Moderate,2520,180,AUM,aum,0.35
+45,Moderate,2550,150,AUM,aum,0.18
+45,Moderate,2580,120,Closing,rin,0.414207
+45,Moderate,2594,106,Closing,body,0.5370039
+45,Moderate,2603,97,Closing,support,0.55885136
+45,Moderate,2616,84,Closing,prepare_hands,0.59190935
+45,Moderate,2625,75,Closing,closing_raise,0.5969472
+45,Moderate,2643,57,Closing,closing_bows,0.58918923
+45,Moderate,2688,12,Closing,open,0.6314764
+45,Moderate,2697,3,Closing,thanks,0.63750046
+45,Detailed,2,2698,Preparation,quiet,0.7799998
+45,Detailed,16,2684,Preparation,pen,0.77998686
+45,Detailed,30,2670,Preparation,seat,0.7799541
+45,Detailed,45,2655,Preparation,posture,0.77989715
+45,Detailed,57,2643,Preparation,relax,0.77983546
+45,Detailed,71,2629,Preparation,eyes,0.77974564
+45,Detailed,81,2619,Preparation,leave,0.77966976
+45,Detailed,96,2604,Preparation,hurry,0.7795379
+45,Detailed,109,2591,Preparation,time,0.77940625
+45,Detailed,129,2571,Preparation,palms,0.77917254
+45,Detailed,136,2564,Preparation,rub,0.77908194
+45,Detailed,149,2551,Preparation,rub_face,0.7789017
+45,Detailed,156,2544,Preparation,head,0.7787983
+45,Detailed,165,2535,Preparation,rub_arms,0.77865875
+45,Detailed,173,2527,Preparation,rub_body,0.7785286
+45,Detailed,185,2515,Preparation,prepare_hands,0.7783226
+45,Detailed,195,2505,Preparation,lift_heart,0.7781411
+45,Detailed,204,2496,Preparation,throat_lift,0.7779703
+45,Detailed,212,2488,Preparation,eye_lift,0.77781254
+45,Detailed,220,2480,Preparation,crown_lift,0.7776493
+45,Detailed,228,2472,Preparation,lower,0.7774805
+45,Detailed,240,2460,Body scan,rin,0.49910805
+45,Detailed,254,2446,Body scan,first_scan,0.7768944
+45,Detailed,267,2433,Body scan,part_toes,0.6969309
+45,Detailed,288,2412,Body scan,part_soles,0.6964489
+45,Detailed,310,2390,Body scan,part_heels,0.69590974
+45,Detailed,332,2368,Body scan,part_ankles,0.69533616
+45,Detailed,354,2346,Body scan,part_calves,0.694729
+45,Detailed,376,2324,Body scan,part_knees,0.6940889
+45,Detailed,398,2302,Body scan,part_thighs,0.69341654
+45,Detailed,419,2281,Body scan,part_hips,0.69274545
+45,Detailed,423,2277,Body scan,tension_dissolve,0.63324744
+45,Detailed,441,2259,Body scan,part_abdomen,0.6920123
+45,Detailed,463,2237,Body scan,part_navel,0.6912492
+45,Detailed,485,2215,Body scan,part_back,0.6904567
+45,Detailed,489,2211,Body scan,tension_dissolve,0.6311401
+45,Detailed,507,2193,Body scan,part_blades,0.6896356
+45,Detailed,529,2171,Body scan,part_chest,0.6887867
+45,Detailed,551,2149,Body scan,part_shoulders,0.6879106
+45,Detailed,555,2145,Body scan,tension_dissolve,0.6287986
+45,Detailed,572,2128,Body scan,part_upper,0.68704975
+45,Detailed,594,2106,Body scan,part_elbows,0.6861228
+45,Detailed,616,2084,Body scan,part_forearms,0.68517077
+45,Detailed,638,2062,Body scan,part_wrists,0.6841945
+45,Detailed,660,2040,Body scan,part_palms,0.68319476
+45,Detailed,682,2018,Body scan,part_fingers,0.6821722
+45,Detailed,704,1996,Body scan,part_fingertips,0.68112755
+45,Detailed,725,1975,Body scan,part_neck,0.68011045
+45,Detailed,747,1953,Body scan,part_jaw,0.67902476
+45,Detailed,751,1949,Body scan,tension_dissolve,0.6206402
+45,Detailed,769,1931,Body scan,part_cheeks,0.67791915
+45,Detailed,791,1909,Body scan,part_brow,0.6767943
+45,Detailed,796,1904,Body scan,tension_dissolve,0.61854726
+45,Detailed,813,1887,Body scan,part_forehead,0.675651
+45,Detailed,835,1865,Body scan,part_crown,0.67449
+45,Detailed,859,1841,Body scan,whole_body,0.75014156
+45,Detailed,867,1833,Body scan,rest,0.74965906
+45,Detailed,873,1827,Body scan,warmth,0.6340195
+45,Detailed,885,1815,Breathing,rin,0.48992467
+45,Detailed,901,1799,Breathing,breathe,0.6709076
+45,Detailed,914,1786,Breathing,gentle_control,0.6701856
+45,Detailed,928,1772,Breathing,pace,0.6694025
+45,Detailed,950,1750,Breathing,invitation,0.6681605
+45,Detailed,960,1740,Breathing,and_out,0.6675916
+45,Detailed,991,1709,Breathing,longer,0.6644796
+45,Detailed,1025,1675,Breathing,next,0.6585209
+45,Detailed,1035,1665,Breathing,release,0.6632443
+45,Detailed,1071,1629,Breathing,steady,0.65317947
+45,Detailed,1237,1463,Visualization,rin,0.38250527
+45,Detailed,1252,1448,Visualization,glow,0.6222262
+45,Detailed,1285,1415,Visualization,rise,0.6165466
+45,Detailed,1319,1381,Visualization,clear,0.61329997
+45,Detailed,1353,1347,Visualization,below,0.6112916
+45,Detailed,1386,1314,Visualization,solar,0.61057097
+45,Detailed,1420,1280,Visualization,chest_light,0.607337
+45,Detailed,1454,1246,Visualization,neck_light,0.6053368
+45,Detailed,1487,1213,Visualization,eyebrows,0.6046193
+45,Detailed,1521,1179,Visualization,top,0.60142034
+45,Detailed,1528,1172,Visualization,filled_light,0.5606471
+45,Detailed,1534,1166,Visualization,glowing,0.5332099
+45,Detailed,1555,1145,Visualization,column,0.60428494
+45,Detailed,1589,1111,Mind scan,rin,0.47029993
+45,Detailed,1604,1096,Mind scan,natural_flow,0.5834976
+45,Detailed,1618,1082,Mind scan,locate,0.5827189
+45,Detailed,1636,1064,Mind scan,belly_chest,0.55487406
+45,Detailed,1649,1051,Mind scan,nose_tip,0.55419123
+45,Detailed,1667,1033,Mind scan,choose,0.5532509
+45,Detailed,1689,1011,Mind scan,appear,0.55211
+45,Detailed,1700,1000,Mind scan,past,0.5515433
+45,Detailed,1713,987,Mind scan,future,0.5508768
+45,Detailed,1734,966,Mind scan,wandering,0.5498081
+45,Detailed,1750,950,Mind scan,empty,0.5490007
+45,Detailed,1771,929,Mind scan,acknowledge,0.5479504
+45,Detailed,1793,907,Mind scan,allow,0.5468621
+45,Detailed,1813,887,Mind scan,present,0.545884
+45,Detailed,1845,855,Mind scan,noticed,0.54216516
+45,Detailed,1876,824,Mind scan,paper,0.54179275
+45,Detailed,1894,806,Mind scan,resume,0.54204226
+45,Detailed,1928,772,Mind scan,quietly,0.5361683
+45,Detailed,2091,609,AUM,aum,0.25
+45,Detailed,2115,585,AUM,aum,0.5
+45,Detailed,2139,561,AUM,aum,1.0
+45,Detailed,2163,537,AUM,aum,1.0
+45,Detailed,2187,513,AUM,aum,1.0
+45,Detailed,2213,487,AUM,aum,0.5
+45,Detailed,2241,459,AUM,aum,0.25
+45,Detailed,2520,180,AUM,aum,0.35
+45,Detailed,2550,150,AUM,aum,0.18
+45,Detailed,2580,120,Closing,rin,0.414207
+45,Detailed,2594,106,Closing,body,0.5370039
+45,Detailed,2603,97,Closing,support,0.55885136
+45,Detailed,2616,84,Closing,prepare_hands,0.59190935
+45,Detailed,2625,75,Closing,closing_raise,0.5969472
+45,Detailed,2643,57,Closing,closing_bows,0.58918923
+45,Detailed,2688,12,Closing,open,0.6314764
+45,Detailed,2697,3,Closing,thanks,0.63750046
+60,Minimal,16,3584,Preparation,seat,0.7799926
+60,Minimal,45,3555,Preparation,eyes,0.779942
+60,Minimal,115,3485,Preparation,time,0.71725595
+60,Minimal,129,3471,Preparation,palms,0.7795307
+60,Minimal,136,3464,Preparation,rub,0.7794791
+60,Minimal,149,3451,Preparation,rub_face,0.77937627
+60,Minimal,165,3435,Preparation,rub_arms,0.7792375
+60,Minimal,173,3427,Preparation,rub_body,0.77916306
+60,Minimal,185,3415,Preparation,prepare_hands,0.7790451
+60,Minimal,195,3405,Preparation,lift_heart,0.77894115
+60,Minimal,204,3396,Preparation,throat_lift,0.77884316
+60,Minimal,212,3388,Preparation,eye_lift,0.77875257
+60,Minimal,220,3380,Preparation,crown_lift,0.77865875
+60,Minimal,228,3372,Preparation,lower,0.7785616
+60,Minimal,240,3360,Body scan,rin,0.49949038
+60,Minimal,254,3346,Body scan,first_scan,0.7782239
+60,Minimal,267,3333,Body scan,part_feet,0.69824314
+60,Minimal,368,3232,Body scan,part_legs,0.59779286
+60,Minimal,470,3130,Body scan,part_abdomen,0.59472436
+60,Minimal,572,3028,Body scan,part_chest,0.59270805
+60,Minimal,674,2926,Body scan,part_arms,0.59037673
+60,Minimal,776,2824,Body scan,part_hands,0.5877566
+60,Minimal,878,2722,Body scan,part_head,0.5848737
+60,Minimal,980,2620,Body scan,part_crown,0.58175427
+60,Minimal,1092,2508,Body scan,rest,0.6291045
+60,Minimal,1110,2490,Breathing,rin,0.49093673
+60,Minimal,1125,2475,Breathing,gentle_control,0.6547656
+60,Minimal,1139,2461,Breathing,pace,0.6542184
+60,Minimal,1158,2442,Breathing,invitation,0.6534699
+60,Minimal,1168,2432,Breathing,and_out,0.6530733
+60,Minimal,1575,2025,Visualization,rin,0.38373047
+60,Minimal,1590,2010,Visualization,glow,0.6257374
+60,Minimal,1702,1898,Visualization,chest_light,0.51896626
+60,Minimal,1815,1785,Visualization,top,0.5135188
+60,Minimal,1927,1673,Visualization,column,0.5105759
+60,Minimal,2040,1560,Mind scan,rin,0.3838015
+60,Minimal,2055,1545,Mind scan,natural_flow,0.5870239
+60,Minimal,2069,1531,Mind scan,locate,0.5864301
+60,Minimal,2105,1495,Mind scan,present,0.55121905
+60,Minimal,2510,1090,AUM,aum,0.25
+60,Minimal,2534,1066,AUM,aum,0.5
+60,Minimal,2558,1042,AUM,aum,1.0
+60,Minimal,2582,1018,AUM,aum,1.0
+60,Minimal,2606,994,AUM,aum,1.0
+60,Minimal,2632,968,AUM,aum,0.5
+60,Minimal,2660,940,AUM,aum,0.25
+60,Minimal,3420,180,AUM,aum,0.35
+60,Minimal,3450,150,AUM,aum,0.18
+60,Minimal,3480,120,Closing,rin,0.4141173
+60,Minimal,3494,106,Closing,body,0.536807
+60,Minimal,3516,84,Closing,prepare_hands,0.59177494
+60,Minimal,3525,75,Closing,closing_raise,0.5968397
+60,Minimal,3543,57,Closing,closing_bows,0.5891286
+60,Minimal,3588,12,Closing,open,0.6314736
+60,Minimal,3597,3,Closing,thanks,0.6375002
+60,Moderate,2,3598,Preparation,quiet,0.77999985
+60,Moderate,16,3584,Preparation,seat,0.7799926
+60,Moderate,32,3568,Preparation,relax,0.7799705
+60,Moderate,45,3555,Preparation,eyes,0.779942
+60,Moderate,115,3485,Preparation,time,0.71725595
+60,Moderate,129,3471,Preparation,palms,0.7795307
+60,Moderate,136,3464,Preparation,rub,0.7794791
+60,Moderate,149,3451,Preparation,rub_face,0.77937627
+60,Moderate,165,3435,Preparation,rub_arms,0.7792375
+60,Moderate,173,3427,Preparation,rub_body,0.77916306
+60,Moderate,185,3415,Preparation,prepare_hands,0.7790451
+60,Moderate,195,3405,Preparation,lift_heart,0.77894115
+60,Moderate,204,3396,Preparation,throat_lift,0.77884316
+60,Moderate,212,3388,Preparation,eye_lift,0.77875257
+60,Moderate,220,3380,Preparation,crown_lift,0.77865875
+60,Moderate,228,3372,Preparation,lower,0.7785616
+60,Moderate,240,3360,Body scan,rin,0.49949038
+60,Moderate,254,3346,Body scan,first_scan,0.7782239
+60,Moderate,267,3333,Body scan,part_feet,0.69824314
+60,Moderate,329,3271,Body scan,part_lower,0.6527333
+60,Moderate,392,3208,Body scan,part_thighs,0.65034914
+60,Moderate,455,3145,Body scan,part_hips,0.6492093
+60,Moderate,517,3083,Body scan,part_abdomen,0.6493348
+60,Moderate,580,3020,Body scan,part_back,0.6465291
+60,Moderate,643,2957,Body scan,part_chest,0.64498055
+60,Moderate,705,2895,Body scan,part_shoulders,0.64471346
+60,Moderate,768,2832,Body scan,part_arms,0.6415488
+60,Moderate,831,2769,Body scan,part_hands,0.6396515
+60,Moderate,893,2707,Body scan,part_neck,0.6390487
+60,Moderate,956,2644,Body scan,part_face,0.63558716
+60,Moderate,1019,2581,Body scan,part_crown,0.633401
+60,Moderate,1084,2516,Body scan,whole_body,0.7001675
+60,Moderate,1092,2508,Body scan,rest,0.7525174
+60,Moderate,1110,2490,Breathing,rin,0.49093673
+60,Moderate,1125,2475,Breathing,gentle_control,0.6547656
+60,Moderate,1139,2461,Breathing,pace,0.6542184
+60,Moderate,1158,2442,Breathing,invitation,0.6534699
+60,Moderate,1168,2432,Breathing,and_out,0.6530733
+60,Moderate,1199,2401,Breathing,longer,0.6505292
+60,Moderate,1243,2357,Breathing,steady,0.603968
+60,Moderate,1575,2025,Visualization,rin,0.38373047
+60,Moderate,1590,2010,Visualization,glow,0.6257374
+60,Moderate,1665,1935,Visualization,solar,0.566401
+60,Moderate,1740,1860,Visualization,chest_light,0.5633619
+60,Moderate,1815,1785,Visualization,eyebrows,0.5603143
+60,Moderate,1890,1710,Visualization,top,0.55726886
+60,Moderate,1897,1703,Visualization,filled_light,0.56639457
+60,Moderate,1903,1697,Visualization,glowing,0.5387531
+60,Moderate,1965,1635,Visualization,column,0.5700714
+60,Moderate,2040,1560,Mind scan,rin,0.4260237
+60,Moderate,2055,1545,Mind scan,natural_flow,0.5870239
+60,Moderate,2069,1531,Mind scan,locate,0.5864301
+60,Moderate,2092,1508,Mind scan,wandering,0.5584365
+60,Moderate,2116,1484,Mind scan,acknowledge,0.5574729
+60,Moderate,2134,1466,Mind scan,allow,0.55675316
+60,Moderate,2155,1445,Mind scan,present,0.5559169
+60,Moderate,2178,1422,Mind scan,quietly,0.55500567
+60,Moderate,2557,1043,AUM,aum,0.25
+60,Moderate,2581,1019,AUM,aum,0.5
+60,Moderate,2605,995,AUM,aum,1.0
+60,Moderate,2629,971,AUM,aum,1.0
+60,Moderate,2653,947,AUM,aum,1.0
+60,Moderate,2679,921,AUM,aum,0.5
+60,Moderate,2707,893,AUM,aum,0.25
+60,Moderate,3420,180,AUM,aum,0.35
+60,Moderate,3450,150,AUM,aum,0.18
+60,Moderate,3480,120,Closing,rin,0.4141173
+60,Moderate,3494,106,Closing,body,0.536807
+60,Moderate,3503,97,Closing,support,0.5586808
+60,Moderate,3516,84,Closing,prepare_hands,0.59177494
+60,Moderate,3525,75,Closing,closing_raise,0.5968397
+60,Moderate,3543,57,Closing,closing_bows,0.5891286
+60,Moderate,3588,12,Closing,open,0.6314736
+60,Moderate,3597,3,Closing,thanks,0.6375002
+60,Detailed,2,3598,Preparation,quiet,0.77999985
+60,Detailed,16,3584,Preparation,pen,0.7799926
+60,Detailed,30,3570,Preparation,seat,0.7799741
+60,Detailed,45,3555,Preparation,posture,0.779942
+60,Detailed,57,3543,Preparation,relax,0.7799071
+60,Detailed,71,3529,Preparation,eyes,0.77985626
+60,Detailed,81,3519,Preparation,leave,0.7798133
+60,Detailed,96,3504,Preparation,hurry,0.7797385
+60,Detailed,109,3491,Preparation,time,0.7796636
+60,Detailed,129,3471,Preparation,palms,0.7795307
+60,Detailed,136,3464,Preparation,rub,0.7794791
+60,Detailed,149,3451,Preparation,rub_face,0.77937627
+60,Detailed,156,3444,Preparation,head,0.77931726
+60,Detailed,165,3435,Preparation,rub_arms,0.7792375
+60,Detailed,173,3427,Preparation,rub_body,0.77916306
+60,Detailed,185,3415,Preparation,prepare_hands,0.7790451
+60,Detailed,195,3405,Preparation,lift_heart,0.77894115
+60,Detailed,204,3396,Preparation,throat_lift,0.77884316
+60,Detailed,212,3388,Preparation,eye_lift,0.77875257
+60,Detailed,220,3380,Preparation,crown_lift,0.77865875
+60,Detailed,228,3372,Preparation,lower,0.7785616
+60,Detailed,240,3360,Body scan,rin,0.49949038
+60,Detailed,254,3346,Body scan,first_scan,0.7782239
+60,Detailed,267,3333,Body scan,part_toes,0.69824314
+60,Detailed,297,3303,Body scan,part_soles,0.69783884
+60,Detailed,327,3273,Body scan,part_heels,0.6973956
+60,Detailed,357,3243,Body scan,part_ankles,0.6969142
+60,Detailed,387,3213,Body scan,part_calves,0.69639534
+60,Detailed,417,3183,Body scan,part_knees,0.6958399
+60,Detailed,448,3152,Body scan,part_thighs,0.6938378
+60,Detailed,478,3122,Body scan,part_hips,0.69460064
+60,Detailed,482,3118,Body scan,tension_dissolve,0.63498455
+60,Detailed,508,3092,Body scan,part_abdomen,0.69393885
+60,Detailed,538,3062,Body scan,part_navel,0.69324356
+60,Detailed,568,3032,Body scan,part_back,0.6925155
+60,Detailed,572,3028,Body scan,tension_dissolve,0.633066
+60,Detailed,599,3001,Body scan,part_blades,0.6917296
+60,Detailed,629,2971,Body scan,part_chest,0.6909374
+60,Detailed,659,2941,Body scan,part_shoulders,0.69011486
+60,Detailed,663,2937,Body scan,tension_dissolve,0.63085985
+60,Detailed,689,2911,Body scan,part_upper,0.68926275
+60,Detailed,719,2881,Body scan,part_elbows,0.68838185
+60,Detailed,749,2851,Body scan,part_forearms,0.6874729
+60,Detailed,780,2820,Body scan,part_wrists,0.685132
+60,Detailed,810,2790,Body scan,part_palms,0.6855415
+60,Detailed,840,2760,Body scan,part_fingers,0.6845523
+60,Detailed,870,2730,Body scan,part_fingertips,0.6835382
+60,Detailed,900,2700,Body scan,part_neck,0.6825
+60,Detailed,931,2669,Body scan,part_jaw,0.6800399
+60,Detailed,935,2665,Body scan,tension_dissolve,0.6228657
+60,Detailed,961,2639,Body scan,part_cheeks,0.6803178
+60,Detailed,991,2609,Body scan,part_brow,0.67921126
+60,Detailed,996,2604,Body scan,tension_dissolve,0.6208226
+60,Detailed,1021,2579,Body scan,part_forehead,0.67808366
+60,Detailed,1051,2549,Body scan,part_crown,0.676936
+60,Detailed,1084,2516,Body scan,whole_body,0.74835104
+60,Detailed,1092,2508,Body scan,rest,0.7525174
+60,Detailed,1098,2502,Body scan,warmth,0.636522
+60,Detailed,1110,2490,Breathing,rin,0.49093673
+60,Detailed,1126,2474,Breathing,breathe,0.67398334
+60,Detailed,1139,2461,Breathing,gentle_control,0.67346007
+60,Detailed,1153,2447,Breathing,pace,0.672893
+60,Detailed,1175,2425,Breathing,invitation,0.6719945
+60,Detailed,1185,2415,Breathing,and_out,0.6715832
+60,Detailed,1216,2384,Breathing,longer,0.66895646
+60,Detailed,1250,2350,Breathing,next,0.66351694
+60,Detailed,1260,2340,Breathing,release,0.668444
+60,Detailed,1296,2304,Breathing,steady,0.6589024
+60,Detailed,1575,2025,Visualization,rin,0.38373047
+60,Detailed,1590,2010,Visualization,glow,0.6257374
+60,Detailed,1635,1965,Visualization,rise,0.6050369
+60,Detailed,1680,1920,Visualization,clear,0.6030996
+60,Detailed,1725,1875,Visualization,below,0.60115564
+60,Detailed,1770,1830,Visualization,solar,0.5992077
+60,Detailed,1815,1785,Visualization,chest_light,0.59725815
+60,Detailed,1860,1740,Visualization,neck_light,0.59530944
+60,Detailed,1905,1695,Visualization,eyebrows,0.5933639
+60,Detailed,1950,1650,Visualization,top,0.5914241
+60,Detailed,1957,1643,Visualization,filled_light,0.5639272
+60,Detailed,1963,1637,Visualization,glowing,0.53640616
+60,Detailed,1995,1605,Visualization,column,0.6052932
+60,Detailed,2040,1560,Mind scan,rin,0.45935702
+60,Detailed,2055,1545,Mind scan,natural_flow,0.5870239
+60,Detailed,2069,1531,Mind scan,locate,0.5864301
+60,Detailed,2087,1513,Mind scan,belly_chest,0.55863786
+60,Detailed,2100,1500,Mind scan,nose_tip,0.5581148
+60,Detailed,2118,1482,Mind scan,choose,0.5573928
+60,Detailed,2140,1460,Mind scan,appear,0.5565138
+60,Detailed,2151,1449,Mind scan,past,0.5560759
+60,Detailed,2164,1436,Mind scan,future,0.55555975
+60,Detailed,2185,1415,Mind scan,wandering,0.55472934
+60,Detailed,2201,1399,Mind scan,empty,0.55409956
+60,Detailed,2222,1378,Mind scan,acknowledge,0.5532769
+60,Detailed,2244,1356,Mind scan,allow,0.5524202
+60,Detailed,2264,1336,Mind scan,present,0.5516462
+60,Detailed,2296,1304,Mind scan,noticed,0.54821587
+60,Detailed,2327,1273,Mind scan,paper,0.5481413
+60,Detailed,2345,1255,Mind scan,resume,0.5485617
+60,Detailed,2379,1221,Mind scan,quietly,0.5429151
+60,Detailed,2692,908,AUM,aum,0.25
+60,Detailed,2716,884,AUM,aum,0.5
+60,Detailed,2740,860,AUM,aum,1.0
+60,Detailed,2764,836,AUM,aum,1.0
+60,Detailed,2788,812,AUM,aum,1.0
+60,Detailed,2814,786,AUM,aum,0.5
+60,Detailed,2842,758,AUM,aum,0.25
+60,Detailed,3420,180,AUM,aum,0.35
+60,Detailed,3450,150,AUM,aum,0.18
+60,Detailed,3480,120,Closing,rin,0.4141173
+60,Detailed,3494,106,Closing,body,0.536807
+60,Detailed,3503,97,Closing,support,0.5586808
+60,Detailed,3516,84,Closing,prepare_hands,0.59177494
+60,Detailed,3525,75,Closing,closing_raise,0.5968397
+60,Detailed,3543,57,Closing,closing_bows,0.5891286
+60,Detailed,3588,12,Closing,open,0.6314736
+60,Detailed,3597,3,Closing,thanks,0.6375002

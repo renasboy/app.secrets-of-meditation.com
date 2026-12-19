@@ -1,0 +1,10 @@
+# Proposed listening experiment · awaiting approval
+
+The owner heard vocal chanting as an invitation into silence. Evaluate the four-minute recording before changing code. No new chanting master is present. Request the owner's WAV excerpt and Opus comparison in the next chat. These are distinct from the existing AUM.
+
+- Reported Opus input is mono, 240.842063 seconds, 4002655 bytes and 132955 bits/s. The reported WAV is about 21 MB, cut in Audacity from a longer MP3, with possible coughs, sneezes and chair noise. Inspect both. The WAV may cover more time and cannot recover lost MP3 information.
+- Keep originals intact. Select and clean a copy. Aim for exactly 240 seconds without clipping a vowel or losing the natural decay. Preserve the initial A, transition through U and resonant M. Listen for overprocessing. Compare gentle starts and tails against the current AUM at realistic low volume.
+- Audition mono Opus VBR at 32, 40 and 48 kbps. Approximate payloads are 0.96, 1.20 and 1.44 MB. Target under 1.5 MB if it sounds good. The original 10 MB app aspiration is flexible.
+- Discuss AUM (default), Chanting, Either and Off. A proposed Either choice is made once per session and retained through seeks. Replace only the first AUM group when sufficient Mind scan time exists. Keep the final reprise as AUM and retain meaningful silence. Short practices could fall back to AUM. Decide the fallback, minimum rest and whether it is global or exercise-specific with the owner.
+- Example only for 60 min Detailed: chant 44:52–48:52, silence until 57:00, quiet AUMs at 57:00 and 57:30, bell at 58:00, closing through 60:00. Never extend the session or insert a second exercise.
+- Engineering review before enabling this: Options.kt assumes the longest cue is 20 seconds. Practice.kt skips partially elapsed cues on seek and releases the active player at the next cue. A longer recording needs explicit window, seek, stage, overlay, pause, fade and interval tests. Keep all existing settings compatible. Check provenance and distribution rights before committing any recording.

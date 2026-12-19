@@ -1,0 +1,142 @@
+clip,type,duration_s,bytes,sha256,text_source,text_or_sound
+abdomen,speech,3.669,17716,1f9ce2a5a7bfc65d44bb41993f58282d79859e63a2c091e1879e75cafef687f3,historical script,Bring your attention to your lower abdomen.
+acknowledge,speech,6.921,32240,6885ee04a48bc76297c4e59a9e0c138e2158ae73ed6c1d4acb9791b29173906c,historical script,"When you notice that a thought has taken your attention, simply acknowledge it."
+allow,speech,4.363,20377,c52ae2265ebd988be929f260e6a92f686ff8de1e7e6f3772f0bc2670cb3613f3,historical script,Allow the thought to dissolve in its own time.
+and_out,speech,6.911,31719,07acb465c9d2edd3232bc146553d35965a4b934026d9ab8e71d6b9da4a71dcc7,historical script,"If it feels comfortable, pause for a moment, and slowly breathe out."
+ankles,speech,2.942,14196,3886c8d38c7a601a93416546d840c96c152d7b9c54312a4edd433d703a3bc0a5,historical script,Bring your attention to your ankles.
+appear,speech,1.719,8247,f9b9593ccac75b7b345a790980bf46b026617dbd1b714c416626aae78bc2b3b8,historical script,Thoughts may appear.
+arms,speech,5.107,23991,ef66a64d7a0c10e337d6418733d2e6724533a625b79b954a599e571eb41c615f,historical script,"Continue along your arms, all the way to your hands."
+aum,sound,20.000,249554,df7810b4e021c41f687b59144252ffc98fc5554b5aa7a36a560baf5506fbcfe4,sound,AUM
+back,speech,3.081,14698,24bb0d61512d7fb5f8f1497caae1b2e9a8f02db185ef4921f3ed4b1d493a84f7,historical script,Bring your attention to your lower back.
+belly_chest,speech,5.195,24293,bc38c72cce59ba52ec380bd17a10f9ca031bc8253b56cf54dec0fcef07fe8e3b,historical script,"Perhaps you feel it in your abdomen, or in your chest."
+below,speech,5.301,20014,b437884d45d82c083389dd93fc906f5857df6143383e7bfac6e8c6489f5295ba,voice-0.11.0,"Raise the light to your lower abdomen, below your navel."
+bg_birds,sound,48.000,281244,33ccb461273dfdd5e49cd72f80973f69ef8370971a129788cbe11a70ed2ce85a,sound,Birds
+bg_ocean,sound,48.000,286272,d4ce0e86340ef89d1965adb911bb59e963f789cc1c6500cf75be3e4b417de1ff,sound,Ocean
+bg_rain,sound,32.000,166354,deb9d87d11008c407a324c69f6449077661a017c0efd95f279928d326a488f06,sound,Rain
+bg_wind,sound,48.000,297893,25adb192ee158440c10d648a962f289e6c7386924a04d6780bc53df0d3b6e7b1,sound,Wind
+blades,speech,3.561,16969,a0fe27bc6ecf6ba81f046da7a882c0a845eb4632bde57dbe2421c0fd3f340698,historical script,Feel the space between your shoulder blades.
+body,speech,4.361,20731,abdabc3ee733897b9c3c60093d4a5ac18929da1505adfa9b0b916fb000179fc9,historical script,Slowly become aware of your whole body again.
+bow_brief,speech,4.404,20794,7cf4405d5a6fa968a617208f1adb410c426c7efe67e5b3e4ed9cea154a8de805,transcribed,"Bow three times, slowly, at your own pace."
+bow_intro,speech,6.752,31484,f64ea92d4881a426a48741751ea404c541ec0184607629c5c4329a07c6604dae,transcribed,"Keeping your palms together, gently bend your upper body forward in a bow."
+bow_mid,speech,7.615,34967,512b3c5469be351c6faff1efd6cc03fd5d9ef4d93afbb19d65513dc6d613ffe6,transcribed,"Gently bend your upper body forward. Bow three times, in your own time."
+bow_three,speech,1.559,7540,fe16f98c18209743410fb960fcc52b0068020eef8f5991b531f05f4b4a1c806a,transcribed,And once more.
+bow_two,speech,2.825,13429,0953c5317669bcaefcdad6d1984c8843c5cac04f21f841ce142217d3f21e25a4,transcribed,Gently bow a second time.
+breathe,speech,2.912,13847,be7bb1891f4f835461468903defb3500d59cea3c4f8434a5b9104375be17101a,historical script,Bring your attention to your breathing.
+brow,speech,8.698,35513,1438cf4ef5983679535930062ecbbd226c0062c413c9c06f8f359cabe3e84812,historical script,Notice the area around your eyes. Your eyebrows. Your forehead.
+calves,speech,9.775,41347,6852982e6720b9386387f225104cb457ade529e3ef8f536702d50c283108a9f7,historical script,Notice your calves and your shins. Allow any unnecessary tension to soften.
+chest,speech,5.866,26857,ed359dc7595d6e81c5b51102c3a7561196d3bcf4477df91c685b59293dbaff20,historical script,"Notice your chest, and its gentle movement as you breathe."
+chest_light,speech,5.139,19666,8f41558f492eba291acabaef4382974565b7da678dca918243c56f7a2b6ab421,voice-0.11.0,Visualize the light rising to the center of your chest.
+choose,speech,5.845,27486,f11ef69c0f48b22244b72b8dc7dc71c8b5b75ff311b7028eecfa36d1e3c726f7,historical script,"Choose one of these places, and gently rest your attention there."
+clear,speech,6.593,30264,573566326f5d11bdc0a89e6915a13f4298929bdf2f67d0afe3256ff8fb5ba766,historical script,"There's no need to see it clearly, or to feel anything in particular."
+closing_bows,speech,10.571,39563,1b8e738c5c27725b25ad2e7e610a9337bd08481a69f4eafe955410b6d1228cca,voice-0.11.0,"Keeping your palms together, gently bow forward three times in a gesture of gratitude for being here."
+closing_raise,speech,4.585,17619,1a61a0b02c724cb9d32c0db8b3c26fdc5c54305a40246ddcf7650b9430a9864f,voice-0.11.0,Raise your palms together to the center of your chest.
+column,speech,7.914,36588,2c72d61efc427f1928a631ac87cececfdec8d48f6952c8eff9203d3752ce0509,historical script,"Picture the whole column of light, from the base of your spine to the top of your head."
+crown,speech,3.743,17584,6754a92843c5906721399e7cf4ddfed24c69ff443bb2f7c535e77c0b97a4b8b4,historical script,Bring your attention to the top of your head.
+crown_lift,speech,4.885,22805,0e1ff97b7ad2dd9e0c2c7b7f76ef75750a5221d5aea1b2a4f7973a6113d5a80e,historical script,"If comfortable, raise them towards the top of your head."
+elbows,speech,2.003,9708,4e71dcbdfc88e4a7364ab73615b15e1f8a301e1459f506ec4017cd65a0ca2ecb,historical script,Notice your elbows.
+empty,speech,3.764,14367,195eedf41b08a088dc780b1ed9b4a47a8c8a91e13f6b3e249504c4e65701e1b5,voice-0.11.0,There is no need to try to empty your mind.
+eye_lift,speech,3.040,14579,74e131e5b144c16c8c279f856eb037b7980a8bf324e93ff6005acaf3ed1f37e1,historical script,Gently raise them to eye level.
+eyebrows,speech,4.563,17284,0b636676737d019ebef71f32ef790766952407bd14645bae4db02e2935049afe,voice-0.11.0,Raise the light to the space between your eyebrows.
+eyes,speech,2.143,10369,08aa718549fc3ff83d5716121ca0465494c81a357d6961ec10abbc1f66219846,historical script,Gently close your eyes.
+face,speech,11.389,48246,38f3240b7113ed40cec4d7dc058013c0797324c6fff1cd59f121112ad5a4da6c,historical script,"Bring your warm hands to your face. Slowly pass them over your forehead, your cheeks, and your jaw."
+feet,speech,6.613,30283,c0c44541dbbf4cb5ba7dc0dd1ef5a660e0c8121218c42184b9d31c65f3791c07,historical script,Feel the soles of your feet. Your heels. The tops of your feet.
+filled_light,speech,3.020,12104,f745f5b8ddbf9eb1463d82b954d079feab9d60b635c54902d43694aea319e1f2,voice-0.11.0,Now you are full of light energy.
+fingers,speech,9.231,37532,757e1fd1a2c26017abbbb9290a4a6b81218ebeba18580eb053a03427cc8a9eb9,historical script,Notice the palms of your hands. Your fingers. The tips of your fingers.
+first_scan,speech,2.559,12333,bc1ca24c2e53ae09f8313e5cc6e33ddd2bdc35e1820122d1a3176bd7f98179fb,transcribed,Bring your attention to your body.
+future,speech,2.795,13148,a62fa6441e7556857382c8ffced37a96877065ecad2d6d8ef885592f9298395b,historical script,Or perhaps about the future.
+gentle_control,speech,4.330,20428,a165c8ac2438769b43b281d52bbf86b95c2b28dd181cf070a4ab38bc0ebf171c,historical script,"Gently guide your breathing, without forcing it."
+glow,speech,8.106,37474,8a04d3ca5b816b249e247ce1b9eeee75bbbd1b22b5ce7fad0e90a6a2852595d9,historical script,"Visualize a glowing light at the base of your spine, where your body meets the seat."
+glowing,speech,1.212,4678,f4b42c5a06a12e4da9bece83961f4f56ebceea95b25381dad51550cfacf6dd86,voice-0.11.0,Glowing.
+gratitude,speech,4.320,20529,2899ec4c52c68176f1892fb99c8a1c495db2c1b230bdc619a7748e85d277a5b0,transcribed,Take a moment to feel grateful for being here.
+head,speech,5.984,27494,0be1eb30ff4b40c1228d297f477e92453e87acccc7efbc735d4e4951c0517f99,historical script,"Slowly pass them over your head, your neck, and your shoulders."
+hips,speech,9.296,39241,4a904c224ee9a9eb35c8b43f41680b7543b9a4cf535f4573450ac45cb3acce06,historical script,Notice your hips. Feel the weight of your body resting on the surface beneath you.
+hurry,speech,6.545,26675,ffaa3c122818ba95cf8d7e1c467e8bc7c6a363d93d087c810cfa66e5d85435ca,historical script,There is no hurry. There is nowhere else you need to be.
+invitation,speech,4.245,19504,e6ff5e9ea173b41f7f75ec1f5d2a557a479eafe1ef7ca1948af4d94073205992,historical script,"When you're ready, let the breath flow gently in."
+jaw,speech,7.847,32845,1f5af739398e9c3587d10d11768c5b0825f38c8bb50df07d7ed84c6a0529bc82,historical script,"Notice your throat, and your jaw. Allow your jaw to relax."
+knees,speech,5.473,25564,b5d484ef9be8b14beb7c0ab34f65add91c3ee602dd1b9560d5fc651a711c057b,historical script,"Notice your knees, and the position in which they are resting."
+leave,speech,6.995,33203,d75dce0edc24134d731405990c2b296dfb82142ec9584bec4385acdac1f3e9bc,historical script,"For the next few moments, allow yourself to leave your daily activities aside."
+lift_heart,speech,3.913,18623,2e66a8b5723ea2e05a3b9734d78d58106ce5aaa99abff3d67511295cc2bf1767,transcribed,Raise your palms to the center of your chest.
+locate,speech,4.189,19783,5deaa7b0834964b8ca16439aa122a01c2d35df59967dfe0ee8af0fa55d920afa,historical script,Notice where you can most easily feel your breath.
+longer,speech,4.991,23360,72091ec951aed01ebd5e4796725a5825c584b4c82d755f563387a19568cb1488,historical script,Let the breath out a little more slowly than you draw it in.
+lower,speech,8.645,35396,81b527322a724b702d61047f8f66befcd9532d9b5ca0ab270ae48fca9459833e,historical script,"Slowly lower your hands. Separate them, and let them rest comfortably."
+natural_flow,speech,3.552,16991,24e6065c3ad638ef1797beaab7b43806d7375812d611a4ba8706013e028ba744,historical script,Allow your breathing to flow naturally.
+navel,speech,8.816,37265,558407cf4fb76247149f419ea28e7cf88f1099a3616285aa0c0c9facdf4f125f,historical script,Notice the area around your navel. Allow your abdomen to relax.
+neck,speech,2.591,12327,ccfef3644115e09f04d52dba9e37f2a78cc24cfe472703994ce114f03d64ece8,historical script,Bring your attention to your neck.
+neck_light,speech,2.686,10245,d918034f650b5da9a171292725bd09b99caef41688eddc803ece7ef9eb553a74,voice-0.11.0,Raise the light to your throat.
+next,speech,5.037,23661,0f8fee268da77652c4a9710f9afe9d8369951efc6acb8f23627e3f677aff1f2e,historical script,"As you breathe in, let your abdomen expand gently."
+nose_tip,speech,6.250,29006,6bbdca093e12fd4dac66cbaa671353eeb06df4b808fc4a4caaba5749f5bcfb96,historical script,"Perhaps inside your nose, or just beneath your nostrils."
+noticed,speech,8.147,37927,3823decfcdb3d7b6fce20ffcb63c091b634f5b5588f0d90b8c59c9323e7eaa10,historical script,"Whenever you become aware that your mind has wandered, gently return to the present."
+open,speech,4.008,18725,88c02d7d0fdc8506863a0d2ae13773c4b829af49e08547037803e63f4fbcb56c,historical script,"When you are ready, slowly open your eyes."
+own,speech,8.910,36402,3419fe5426fce5e69899a7f6c3fe41087758c8e498b57a878aec5777f0d48e66,historical script,Take each breath in your own time. There is no need to match my voice.
+pace,speech,2.292,10954,e260b9af4f5f0cc25c42f01a2c78c43c3ba36bb82c28c8867323d680af889434,transcribed,Breathe at your own pace.
+palms,speech,2.858,13618,12a3b61fe1886d5697db434f80e258df82b86ea3fea4a30735978b5541bcd703,historical script,Slowly bring your palms together.
+paper,speech,8.331,38744,b1c64f29a34f53d80da9b720b99344709d446d87e1c16d64635032fc73b8269a,historical script,"If there's something you're afraid you'll forget, you can open your eyes and write it down now."
+part_abdomen,speech,1.505,7160,73adb88d8f8cddc93f8fd1393e4fd05a732de492d5e7147487b6a4385cc200e2,transcribed,Your abdomen.
+part_ankles,speech,1.515,7261,ff9dd5694a8059e35f6d368b6a90728d0273475a0ab6ec2b7b667e39bb11e7db,transcribed,Your ankles.
+part_arms,speech,1.421,6906,d825df5286870d67db3d9cb66b782d7d0c7a0a6cf93afa4e3311a6f9a47310dc,transcribed,Your arms.
+part_back,speech,1.242,5825,036f168f2b9b964bcb3d94b40ac48b41cc798599b763af9534268acbc9471940,transcribed,Your back.
+part_blades,speech,1.918,9140,1a220ac2d4a1de4387b83f16447f6789907d1123750f2a2c26ba94c4df67b99b,transcribed,Your shoulder blades.
+part_brow,speech,2.537,11959,3c7b3d023a11cf0ac67d9607a5d842d2587dae697cf320fe3529b8a0c4cd0f2a,transcribed,The area around your eyes.
+part_calves,speech,1.387,6613,b99e0ce80359117b128444344da7192d84b352e3bb0eac70320a63dcb3ca2e04,transcribed,Your calves.
+part_cheeks,speech,1.473,6892,9ea2705e1c24557562f0553ec74c36d1187fd9d903242199a0b45e7ef6fdde87,transcribed,Your cheeks.
+part_chest,speech,1.377,6548,f52295a31e2cb0a8af8bd9410b234fc4aa17c181ace08d06ceb1cac228fc95f7,transcribed,Your chest.
+part_crown,speech,1.804,8497,c7c2e1b160eb61c0ae15e3e051f389478214303e951a09ebbe3420840eaff2cd,transcribed,The top of your head.
+part_elbows,speech,1.548,7782,f862af16987f207cf06534a4fdf6b85d324a3daf17635afb7731b172078b6b1c,transcribed,Your elbows.
+part_face,speech,1.366,6481,af248bdc4eff54348d1f20e1e810ab4f94fb41dd6b7d23c1781fa6f5d3341da1,transcribed,Your face.
+part_feet,speech,1.366,6331,47d11b9c06d2b76ef3ed0b126cb637ff78050a5acfa128bd7accfc1178558ef3,transcribed,Your feet.
+part_fingers,speech,1.504,7169,fb93acd5059d316034925d0310f168a4328d2a6a2b3e44ae2e993c6da0387766,transcribed,Your fingers.
+part_fingertips,speech,1.760,8214,dc51e5472c72ba5a4f9c888bf4330a4e7c76ca5a570493f92648498445fce5d9,transcribed,Your fingertips.
+part_forearms,speech,1.642,7869,f7d3df3dcbb169209f3792b059de0458c77b2dcc0f79596fc0bb152b2da400a1,transcribed,Your forearms.
+part_forehead,speech,1.441,6946,fed37801829c37ef9685d607324c46dcc476bdb0919984cee892faf5ad9f0c66,transcribed,Your forehead.
+part_hands,speech,1.377,6541,cf702fd55c24ee08d20bd126c6e10e8c0a7d73e9934cc07e217be4c0c37ae863,transcribed,Your hands.
+part_head,speech,1.218,5731,6221263031748638a40013432963bdfb3f39b01631967e4cab64c748d5e8331c,transcribed,Your head.
+part_heels,speech,1.440,6844,e6db5cff9b851cd621abc486e2d5a7d1e9bfcbc5229050b46ac01677c684cd54,transcribed,Your heels.
+part_hips,speech,1.325,6131,17bee8fc5cad2118a3e96ec58a4870d47125732038fb9813e37391b37ebe2f18,transcribed,Your hips.
+part_jaw,speech,1.335,6399,49877a49a2810553506de480ec908a90909f54e2c67a2267740077a5ae59493f,transcribed,Your jaw.
+part_knees,speech,1.323,6266,c059b213e858fb9496933aa9c56cd7c0398a960c6eba5d566f09d39b0f64881a,transcribed,Your knees.
+part_legs,speech,1.345,6383,425e3c89c83db6626930bf0ad4cc80cb86afbc9175ba0d989547b0a1f4612a30,transcribed,Your legs.
+part_lower,speech,1.727,8208,e3dcedfaf67454630f126b79defa8f6430face68fb6f3ce54a4ae40d48c7882c,transcribed,Your lower legs.
+part_navel,speech,1.336,6475,bfd958f1aa418e47da81605664d3cf3a768649a06a290e6d10cdedf9196eafc1,transcribed,Your navel.
+part_neck,speech,1.233,5766,764df3acbaf48511bb04e763e0216fd132cab1d0d7ee356d29bd42146b622b0b,transcribed,Your neck.
+part_palms,speech,1.419,6791,50634fe1381783f29e5b296dc1ee97b6eb2f9dee6e69ba1be04ffdbd36f261ad,transcribed,Your palms.
+part_shoulders,speech,1.514,7248,2b82cef962ca2867d0c0a477eab7394a5b45efda76003f2c12b07069abc591e6,transcribed,Your shoulders.
+part_soles,speech,1.430,6788,57795f2b4c4b913fe95ffc7da6f55096d09815eecec84ee1aa0309e957aea10a,transcribed,Your soles.
+part_thighs,speech,1.441,6885,52d0d00a89455ea0138bbd92e4befae5525d54a159aa7df6aff40ebf4707caa3,transcribed,Your thighs.
+part_toes,speech,1.451,6896,9f6d2de386c8e9e316f552e90c8f7ee1631f3d7a86028a434c3f4335619904f5,transcribed,Your toes.
+part_upper,speech,1.727,8322,dda20f501701d36836b15f6f22c0b73655be65b8558a410eac8ca3f79e714443,transcribed,Your upper arms.
+part_wrists,speech,1.409,6583,8eb1ae108314e18005f5b25c71d7861707fa65dc1751b1b64bb4cab63fbcdfff,transcribed,Your wrists.
+past,speech,2.251,10803,7cf89803bd0c110aa94acb669c79bfec8d337da6472acdd83f0162b859604e74,historical script,Perhaps about the past.
+pen,speech,5.563,25666,70e3c44a02bc2efa9bec9966b0baea10c39b3f8174569bb3ea8cdcdf4a0e5be7,historical script,"If you like, keep a pen and a piece of paper nearby."
+posture,speech,5.003,23681,0b6a490b92fcfba39f815e81eedce8a7a2f3982034a478c55fb1b29e9950910b,historical script,Allow your back to be as straight as comfortably possible.
+prepare_hands,speech,3.905,18370,3db60e25488d40b22403934ddb66f9711dc5985fa885d1142e79ff3295ee2da0,transcribed,Bring your palms together in front of your navel.
+present,speech,7.786,35539,1a912cf64e2215c0c1a8f65fef2b090b690ede580d3efb4739091ba51f9138b4,historical script,"Gently return to the sensation of breathing, here in the present moment."
+quiet,speech,6.921,32214,887a97e7dcb434449edaae19e08b33007979435397294f867e0035643a659adc,historical script,Find a quiet place where you can remain undisturbed during this session.
+quietly,speech,3.657,13732,5fe4e41d4b7164d382264593add87751185124eb3bd57d8f3d04241849acc18f,voice-0.11.0,"Continue quietly, at your own pace."
+relax,speech,7.226,29212,2decfd5eb05a28bd3053b7016df56337a8e27af3e4ab6f690df82cb477df4bf7,historical script,Relax your shoulders. Let your hands rest comfortably.
+release,speech,4.715,21723,d2aa1221c3672778f001c604154586cbc16bce80666745991231f4fab009f9c0,historical script,"A brief pause, and then let the breath flow out."
+rest,speech,2.794,13099,eb5ce4d46f0f4a7602c240f36a4a97d1a665015cb6c6bb226b6811654c2a939f,historical script,"Rest here, in this position."
+resume,speech,7.285,33565,ba876e44331cfa08a1c97c76a404b3707f204921ceff3661744166d89173f5e3,historical script,"When you're ready, gently close your eyes and return to the feeling of your breath."
+rin,sound,12.000,110167,ed4389348a2840060f0f81dbf08d34394dadcceaf088ea405ea61fa2b134a01d,sound,Chime
+rise,speech,8.318,31080,94fe902ca6f1057c0d29704f8e84c04098ae5330c1c73427bf785aef16a5026c,voice-0.11.1,"As you breathe in, imagine the light rising slowly, like water filling a glass."
+rub,speech,9.392,38598,d98281f293574d31cff6a91236ec9bdb22aaffbb357805c637440e3fcb5b1e1a,historical script,Gently rub your palms against each other. Feel the warmth between them.
+rub_arms,speech,1.791,8526,bedc75a25612fddf41f8e98082b823f75bee72c8e729c36ca491c1090e5a9653,transcribed,Warm your arms.
+rub_body,speech,3.759,17574,f4903088fb8434ee7e321be9d039605139bdae2027a3251b8ac7530e62d20a90,transcribed,"Now your chest, abdomen and legs."
+rub_face,speech,2.867,13747,e23b4f2c5487567591d9eb7ef39747d4322836ed51ed4840c237230e4f753025,transcribed,Warm your face with your palms.
+seat,speech,9.128,37670,72356304ddfe45d0f80a0dbc8fa37235a677c6a23044da044434afae617ea897,historical script,"Sit comfortably, on a chair or a cushion. Take a moment to settle in."
+shoulders,speech,8.549,35849,d9047da4c526aa21bc11512fd38448a029cdc9c16a4e273c7d0d9b891223a04e,historical script,Feel your shoulders. Allow them to settle into a comfortable position.
+solar,speech,2.581,9895,37a2e2954e75a5f5e23f7a176a6a0d70c4734a6e95413b850a5471632ed1deb7,voice-0.11.0,Raise the light to your navel.
+steady,speech,6.453,29865,6bef5644e792c9fc8fefcb5dc79992486e9380a327af10b663d918181650373f,historical script,Keep guiding each breath at a pace that feels comfortable for you.
+support,speech,7.827,33081,3d754302e8f4a45b6f6a765ee9894b16af49642eb978a5cca9655412dcae4298,historical script,Notice the surface supporting you. Listen to the sounds around you.
+tension_dissolve,speech,2.835,11011,a8182066ff10dea5c121b96a49ea104bdc0d4a553936ac60bf35d4435064b3cc,voice-0.11.0,Allow any tension to dissolve.
+thanks,speech,1.302,6248,4c8544704f78c28ac058ecf9cc0c64656a0465128a8b202dab4fe15383173152,historical script,Thank you.
+thighs,speech,2.793,13351,1a4836f4724b01ee5bf8d8adcc02793759ebf4a2fe21d0cdde401f99b766285a,historical script,Bring your attention to your thighs.
+throat_lift,speech,3.689,17455,e6c6d9121968572a5412ec6e171c16f9fd3d8a028d83f4ac875751d4e375ca81,historical script,Bring your hands to the level of your throat.
+time,speech,4.757,21930,0a6d1096fe3d548f8298504137784935206e2e7733aeb3e9f57da9e04a6f8f74,historical script,This is your time. Your moment to be with yourself.
+toes,speech,10.814,46705,f09a31105cd16226d54e6c1ff867d7767b4868dd66806559a81a1af0c83f9c47,historical script,"Notice your toes. Feel the touch of your socks, your shoes, the floor, or the air around them."
+top,speech,4.809,18288,b893a5f7b7e731fe2748e65fd9ed4090f0a19608a06e6f6176146146284df0c7,voice-0.11.0,Visualize the light rising to the top of your head.
+upper,speech,3.454,16382,abadbade445f0e6b007a248b6d6c0f62c14474a496b84435b659fa1e3eee4c95,historical script,Bring your attention to your upper arms.
+upright,speech,2.591,12456,b2112b810c64a99b5c5e79e4593c5e4dfc70b2fe7ccf5cb24019b72e51e128af,transcribed,Slowly sit upright again.
+wandering,speech,7.295,29140,4a37c4327070c8ac451b87e230d79212723fe0c9cd661b393ca60795d53b0dc9,historical script,"Your mind may wander. That's part of the practice, too."
+warmth,speech,6.593,30643,6fc94ef9f255488baca0108be59557b14892001cb06986b2852d3c741bc69d13,historical script,"Notice any warmth, or sense of energy flowing through your body."
+whole_body,speech,2.751,13079,f81207d17de01dbd6f521da3113375000c1382da98ed0a84033ad7e192722e55,historical script,Feel your body as a whole.
+wrists,speech,3.359,15814,9cd19be9edf10d2d0a374c77401cba5f6898695ad331e6daa5bb3430663c144d,historical script,Feel your forearms and your wrists.

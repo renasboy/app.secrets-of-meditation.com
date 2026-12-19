@@ -12,6 +12,8 @@ Build 26 uses the same application ID and preview certificate as 0.10.2 and 0.11
 
 ## Project guide
 
+[Agent instructions](AGENTS.md) · [Documentation and screens](docs/README.md) · [Current workflow](docs/development/WORKFLOW.md) · [Fresh chat prompt](docs/START-HERE.md)
+
 - [Design](DESIGN.md) and [practice principles](PHILOSOPHY.md)
 - [Changelog](CHANGELOG.md), [roadmap](ROADMAP.md) and [handover](HANDOVER.md)
 - [Verification results and checksums](VERIFICATION.md)
@@ -20,17 +22,9 @@ Build 26 uses the same application ID and preview certificate as 0.10.2 and 0.11
 
 Test the signed candidate on a phone first. After approval, the maintainer receives a Git bundle with a lightweight version tag on its main commit. Keep the bundle and the tested APK together in the ignored `DOWNLOADS/` directory. For example, 0.11.1 uses `app.secrets-of-meditation.com-0.11.1.bundle` and `app.secrets-of-meditation.com-0.11.1.apk`.
 
-### First use from 0.10.2
+### Local scripts
 
-In a clean checkout of main, import the approved bundle once to get the new script. Inspect the changes before running the publisher.
-
-```bash
-bundle=./DOWNLOADS/app.secrets-of-meditation.com-0.11.1.bundle
-git bundle verify "$bundle" &&
-git fetch --no-tags "$bundle" main &&
-git log --oneline HEAD..FETCH_HEAD &&
-git merge --ff-only FETCH_HEAD
-```
+Use [the current workflow](docs/development/WORKFLOW.md) for signing, bundling and publication. The repository includes all three scripts. Release artifacts belong under `releases/`. For a documentation-only handover, use ordinary Git fetch and fast-forward. Keep application release tags reserved for approved APKs.
 
 ### Publishing an approved version
 
