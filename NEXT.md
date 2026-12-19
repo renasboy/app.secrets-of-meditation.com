@@ -1,4 +1,6 @@
-# Listening guide for 0.11.0
+# Listening guide for 0.11.1
+
+To test the dimmed timer, wait 20 seconds, then drag the handle directly. In Complete with Detailed guidance, seek to 27:10 elapsed (32:50 remaining) to hear “As you breathe in” at 27:15. In the 30-minute practice it starts at 15:37 elapsed. A tap alone should leave playback uninterrupted.
 
 The first on-device check is **Complete · 60 min · Detailed**, with AUM and chimes between exercises enabled. Confirm the previous volume levels remain after upgrading. On a fresh install the levels are 85% voice, 50% chime, 45% AUM and 35% background.
 
@@ -18,4 +20,4 @@ The first on-device check is **Complete · 60 min · Detailed**, with AUM and ch
 
 The 15-minute practice keeps its short quiet rest. The 30-minute Detailed practice also keeps its quiet rest intact. The other 30-minute guidance levels have room for one additional chant. Both 45- and 60-minute Complete practices have room for two. A custom practice uses the actual Mind scan length to decide whether there is enough quiet time.
 
-See [the spoken lines](notes/voice-0.11.0.json) and [the listening matrix](ROADMAP.md).
+See [the spoken lines](notes/voice-0.11.0.json), [the new take](notes/voice-0.11.1.json) and [the listening matrix](ROADMAP.md).

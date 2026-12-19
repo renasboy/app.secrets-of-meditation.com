@@ -12,7 +12,7 @@ async function render(browser, root, dark) {
   const errors = []
   page.on('pageerror', err => errors.push(err.message))
   await page.addInitScript(dark => {
-    const state = {dark,minutes:60,guidance:2,version:'0.11.0',recipe:'2345|125|0|',
+    const state = {dark,minutes:60,guidance:2,version:'0.11.1',recipe:'2345|125|0|',
       presets:[{id:'full',name:'Complete',duration:30,guided:true,recipe:'2345|125|0|'},
         {id:'custom.1',name:'Morning',duration:60,guided:true,recipe:'2345|125|0|'}],
       alarms:[{id:101,days:21,minute:570,lead:5,preset:'custom.1',enabled:true}]}

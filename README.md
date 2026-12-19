@@ -1,14 +1,14 @@
 # Secrets of Meditation
 
-**0.11.0** · Android · [GNU GPL v3](COPYING)
+**0.11.1** · Android · [GNU GPL v3](COPYING)
 
 An offline guided meditation timer with customizable practices, reminders and a silent timer. Free of charge, without accounts, ads or tracking.
 
 ## Installation
 
-The release file is `app.secrets-of-meditation.com-0.11.0.apk`. Install it on Android 8.0 or later. Look for **Meditation** in the launcher. Settings and practice data stay on the device.
+The release file is `app.secrets-of-meditation.com-0.11.1.apk`. Install it on Android 8.0 or later. Look for **Meditation** in the launcher. Settings and practice data stay on the device.
 
-Build 25 uses the 0.10.2 application ID and preview certificate. Install over 0.10.2 to keep saved practices, volumes and reminders. A fresh install starts at 85% voice, 50% chime, 45% AUM and 35% background. The old 0.10.1 preview is a separate installation.
+Build 26 uses the same application ID and preview certificate as 0.10.2 and 0.11.0. Install over either version to keep saved practices, volumes and reminders. A fresh install starts at 85% voice, 50% chime, 45% AUM and 35% background. The old 0.10.1 preview is a separate installation.
 
 ## Project guide
 
@@ -18,14 +18,14 @@ Build 25 uses the 0.10.2 application ID and preview certificate. Install over 0.
 
 ## Exchanging updates
 
-Test the signed candidate on a phone first. After approval, the maintainer receives a Git bundle with a lightweight version tag on its main commit. Keep the bundle and the tested APK together in the ignored `DOWNLOADS/` directory. For example, 0.11.0 uses `app.secrets-of-meditation.com-0.11.0.bundle` and `app.secrets-of-meditation.com-0.11.0.apk`.
+Test the signed candidate on a phone first. After approval, the maintainer receives a Git bundle with a lightweight version tag on its main commit. Keep the bundle and the tested APK together in the ignored `DOWNLOADS/` directory. For example, 0.11.1 uses `app.secrets-of-meditation.com-0.11.1.bundle` and `app.secrets-of-meditation.com-0.11.1.apk`.
 
 ### First use from 0.10.2
 
 In a clean checkout of main, import the approved bundle once to get the new script. Inspect the changes before running the publisher.
 
 ```bash
-bundle=./DOWNLOADS/app.secrets-of-meditation.com-0.11.0.bundle
+bundle=./DOWNLOADS/app.secrets-of-meditation.com-0.11.1.bundle
 git bundle verify "$bundle" &&
 git fetch --no-tags "$bundle" main &&
 git log --oneline HEAD..FETCH_HEAD &&
@@ -34,12 +34,12 @@ git merge --ff-only FETCH_HEAD
 
 ### Publishing an approved version
 
-Use Git, Python 3 and GitHub CLI. Authenticate once with `gh auth login` and make sure Git can push to origin. Leave the **Prepare release** workflow enabled. A local check with `./release.sh 0.11.0 --dry-run` verifies the bundle and APK without moving branches or tags or contacting GitHub.
+Use Git, Python 3 and GitHub CLI. Authenticate once with `gh auth login` and make sure Git can push to origin. Leave the **Prepare release** workflow enabled. A local check with `./release.sh 0.11.1 --dry-run` verifies the bundle and APK without moving branches or tags or contacting GitHub.
 
 For a real release, run one command from main with the approved version number.
 
 ```bash
-./release.sh 0.11.0
+./release.sh 0.11.1
 ```
 
 The script fast-forwards main and pushes main and the approval tag together. Actions prepares the draft and notes. The script waits, uploads the exact signed APK, downloads the asset for a size and SHA-256 check, and publishes only after verification. Versions beginning with 0 are marked as prereleases. The script prints the public link after GitHub confirms publication. Signing stays separate. Only Git history, the tag and the approved APK are sent.
@@ -109,12 +109,12 @@ The AUM recording by CarlosCarty is adapted under Creative Commons Attribution 4
 
 ## Voice recordings
 
-The app plays bundled Ogg Opus clips. The optional Linux desktop generator blends Bella 30% and Nicole 70% at speed 0.78. See [the revised lines](notes/voice-0.11.0.json) and [listening notes](NEXT.md). The historical catalogue in tools predates 0.10.1 and covers only part of the narration.
+The app plays bundled Ogg Opus clips. The optional Linux desktop generator blends Bella 30% and Nicole 70% at speed 0.78. See [the 0.11.0 lines](notes/voice-0.11.0.json), [the revised Visualization line](notes/voice-0.11.1.json) and [listening notes](NEXT.md). The historical catalogue in tools predates 0.10.1 and covers only part of the narration.
 
 Use a Python 3.11+ environment with `tools/requirements.txt` installed and libseccomp available. Obtain the two model files listed in `tools/models.py` from its model release URL before rendering. The generator verifies their checksums, blocks socket access before loading the voice libraries and disables runtime telemetry. It exits if it cannot apply the filter.
 
 ```bash
-python3 tools/generate.py tools/models notes/voice-0.11.0.json
+python3 tools/generate.py tools/models notes/voice-0.11.1.json
 ```
 
 Output goes to `tools/clips/`. Existing WAVs are skipped. Move any previous takes aside before a new recording. Encode each accepted take as mono Opus using FFmpeg with `-ar 24000 -c:a libopus -application voip -b:a 32k -vbr on -map_metadata -1`. Recheck spacing against the actual encoded durations.

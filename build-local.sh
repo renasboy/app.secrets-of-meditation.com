@@ -14,7 +14,7 @@ mkdir "$tmp"/{classes,gen,dex}
 sed 's/<manifest /<manifest package="com.secrets_of_meditation.app.restore" /' "$src/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
 aapt2 compile --dir "$src/res" -o "$tmp/res.zip"
 aapt2 link -I "$ANDROID_JAR" --manifest "$tmp/AndroidManifest.xml" \
-    --min-sdk-version 26 --target-sdk-version 35 --version-code 25 --version-name 0.11.0 \
+    --min-sdk-version 26 --target-sdk-version 35 --version-code 26 --version-name 0.11.1 \
     --java "$tmp/gen" --custom-package com.secrets_of_meditation.app \
     -o "$tmp/package.apk" "$tmp/res.zip"
 java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -Xlint:-options \

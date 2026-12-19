@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1
+
+- Re-recorded the rising light instruction with “As you breathe in” using the same voice blend and speed.
+- Dragging the timer handle wakes the dimmed view and seeks in one gesture. A tap or canceled drag leaves the audio playing.
+- Made the Practice duration handles easier to grab on small screens. Adjacent handles use the closest marker. The visible circles, plus and minus controls, and session schedule stay the same.
+
 ## 0.11.0
 
 - Updated 14 spoken lines in Body scan, Visualization, Mind scan and Closing. Added space for three bows after one invitation. Preparation, Breathing and the final “Thank you” keep their original audio.

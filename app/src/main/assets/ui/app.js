@@ -214,8 +214,8 @@ function pointer(el,begin,update,finish){
  let rect=el.getBoundingClientRect(),theta=e=>Math.atan2(e.clientX-rect.x-rect.width/2,rect.y+rect.height/2-e.clientY)/tau,prev=theta(e),total=0
  if(!begin(e,prev,rect))return
  el.setPointerCapture(e.pointerId);e.preventDefault()
- el.onpointermove=v=>{let a=theta(v),delta=a-prev;prev=a;total+=delta-Math.round(delta);update(total,v)}
- el.onpointerup=el.onpointercancel=v=>{el.onpointermove=el.onpointerup=el.onpointercancel=null;finish(v)}
+ el.onpointermove=v=>{if(v.pointerId!==e.pointerId)return;let a=theta(v),delta=a-prev;prev=a;total+=delta-Math.round(delta);update(total,v)}
+ el.onpointerup=el.onpointercancel=v=>{if(v.pointerId!==e.pointerId)return;el.onpointermove=el.onpointerup=el.onpointercancel=null;finish(v)}
  }}
 let idleTimer, touching=false
 function revealSession(){
@@ -237,7 +237,7 @@ for(const name of ['pointerup','pointercancel'])document.addEventListener(name,(
 document.addEventListener('keydown',revealSession,true)
 document.addEventListener('visibilitychange',()=>{touching=false;if(!document.hidden)revealSession()})
 function tick(s){
- if(drag)return
+ if(drag!=null)return
  let first=!session;session=s;starting=false
  if(first){trail=[];screenId='timer';draw();scrollTo(0,0)}
  else if(screenId==='timer')paint()
@@ -272,9 +272,27 @@ function paint(){
  $('#actions').innerHTML=s.done?footer('Done','end()'):footer(I(s.paused?'play':'pause',18)+(s.paused?'Resume session':'Pause session'),"act('"+state+"')")+B('endPrompt()',I('stop',15)+'End session','a','', 'style="margin:12px auto"')}
  if(s.done){el.onpointerdown=null;el.onkeydown=null;return}if(drag!=null)return
  el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))act('seek',s.t+(e.key==='ArrowRight'?15000:-15000))}
- pointer(el,(e,a,b)=>{let [x,y]=point(frac);if(Math.hypot(e.clientX-b.x-x*b.width/300,e.clientY-b.y-y*b.width/300)>34)return false;drag=s.t;return true},
- delta=>{drag=Math.max(0,Math.min(s.total-1000,Math.round(s.t+delta*s.total)));for(let [at] of s.stages)if(Math.abs(at-drag)<Math.min(10000,s.total/150))drag=at;paint()},
- e=>{if(e.type==='pointerup')act('seek',drag);drag=null;paint()})
+ // Starting on the handle wakes the display. Only a deliberate drag may interrupt audio.
+ let origin,moved
+ pointer(el,(e,angle,box)=>{
+   revealSession()
+   const [x,y]=point(frac)
+   if(Math.hypot(e.clientX-box.x-x*box.width/300,e.clientY-box.y-y*box.width/300)>34)return false
+   origin=e
+   moved=false
+   drag=s.t
+   return true
+ },(delta,e)=>{
+   if(!moved&&Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)<5)return
+   moved=true
+   drag=Math.max(0,Math.min(s.total-1000,Math.round(s.t+delta*s.total)))
+   for(let [at] of s.stages)if(Math.abs(at-drag)<Math.min(10000,s.total/150))drag=at
+   paint()
+ },e=>{
+   if(e.type==='pointerup'&&moved&&drag!==s.t)act('seek',drag)
+   drag=null
+   paint()
+ })
 }
 function endPrompt(){if(session.done)return end();confirmSheet('End session?','The timer and audio will stop.','End session','end()')}
 function end(){session=null;act('end');reloadHome()}
@@ -326,7 +344,21 @@ function wirePractice(){
   if(e.key==='Escape'){delete el.dataset.selected;renderRing()}
  }
  let start
- pointer(el,e=>{if(!e.target.dataset.id){delete el.dataset.selected;renderRing();return false}selectBoundary(+e.target.dataset.id);start=parts[pair][1];main.classList.add("adjusting");return true},
+ pointer(el,e=>{
+   // Measure in screen pixels so the targets stay usable even on a small ring.
+   // Where targets overlap, take the nearest boundary regardless of SVG paint order.
+   let nearest=null,distance=28
+   for(const handle of el.querySelectorAll('svg [data-id]')){
+     const box=handle.getBoundingClientRect()
+     const gap=Math.hypot(e.clientX-box.x-box.width/2,e.clientY-box.y-box.height/2)
+     if(gap<=distance){nearest=handle;distance=gap}
+   }
+   if(!nearest){delete el.dataset.selected;renderRing();return false}
+   selectBoundary(+nearest.dataset.id)
+   start=parts[pair][1]
+   main.classList.add("adjusting")
+   return true
+ },
  delta=>adjust(start+Math.round(delta*d.minutes*12)*5-parts[pair][1]),()=>main.classList.remove('adjusting'))
  }else document.querySelectorAll('.grip').forEach((el,i)=>{
  let parent=el.parentElement,y,j,rows,items
@@ -459,7 +491,7 @@ function about(){
  <div class="thought">Silence is priceless.<br>It costs zero bytes.</div>
  <p>Created with love by<br><strong>Ego Programus and GPT-6.3 Astra</strong></p>
  </div>`+row('credits()','Sound credits','CarlosCarty')+
- '<p class="center imprint">GPLv3 · Version '+esc(p.version||'0.11.0')+'<br>Copyleft 🄯 '+new Date().getFullYear()+' · Ego Programus</p>'
+ '<p class="center imprint">GPLv3 · Version '+esc(p.version||'0.11.1')+'<br>Copyleft 🄯 '+new Date().getFullYear()+' · Ego Programus</p>'
 }
 function credits(){sheet('AUM · CarlosCarty','<p class="wrap">OM AUM MANTRA MALE CHANT Bb by CarlosCarty<br>https://freesound.org/people/CarlosCarty/sounds/522687/<br><br>Creative Commons Attribution 4.0<br>https://creativecommons.org/licenses/by/4.0/<br><br>Adapted for pitch, vowel tone, timing, stereo space, fades and Opus encoding.</p>'+footer('Done','hide()'))}
 const keys=['Voice','Chime','AUM']

@@ -1,5 +1,13 @@
 # Verification
 
+## 0.11.1 · build 26
+
+The [APK checksum](checksums/app.secrets-of-meditation.com-0.11.1.apk.sha256) identifies the test candidate. The preview certificate, application ID and compiled DEX match build 25. Android v2 and v3 signatures and ZIP alignment verified. Only the rising light clip and two UI assets changed in the packaged assets. The other 140 recordings are identical.
+
+All 1528 engine plans and the 12 listening schedules passed. The signed DEX produced identical plan results to the Kotlin build. The packaged and source UI matched in 24 screen comparisons. The touch test covered dimmed dragging, wake without seeking, cancellation, dragging at time zero, reverse seeking, enlarged duration targets and both adjustment buttons in two themes at 360 × 740 and 412 × 892. These are Chromium simulations. On-device listening and touch checks are pending.
+
+With Playwright and Chromium available, run `node tests/touch.cjs` to check the source or pass a directory containing the extracted UI as its argument.
+
 ## 0.11.0 · build 25
 
 The candidate was built from Kotlin using the command-line build on the main branch based on `ff8961a`. The [file checksum](checksums/app.secrets-of-meditation.com-0.11.0.apk.sha256) identifies the signed APK.
