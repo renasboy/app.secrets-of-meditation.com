@@ -92,9 +92,9 @@ class ReleaseTest(unittest.TestCase):
             GIT("bundle","create", str(base/"test.bundle"),"main",TAG)
         GIT("clone",str(base/"bare.git"),"work")
         self.enterContext(chdir("work"))
-        Path("DOWNLOADS").mkdir()
-        shutil.copyfile(base/"test.bundle", "DOWNLOADS/"+FILE+".bundle")
-        self.apk = Path("DOWNLOADS") / APK
+        Path("releases").mkdir()
+        shutil.copyfile(base/"test.bundle", "releases/"+FILE+".bundle")
+        self.apk = Path("releases") / APK
         self.apk.write_bytes(PAYLOAD)
         self.hub = FakeHub()
         self.enterContext(patch.object(rel, "command", self.hub))
@@ -140,7 +140,7 @@ class ReleaseTest(unittest.TestCase):
 
     def test_missing_approval(self):
         with chdir("../upstream"):
-            GIT("bundle", "create", "../work/DOWNLOADS/"+FILE+".bundle", "main")
+            GIT("bundle", "create", "../work/releases/"+FILE+".bundle", "main")
         with self.assertRaisesRegex(RuntimeError,"Missing approval"):
             rel.run(VERSION,False)
         self.assertFalse(self.hub.calls)
