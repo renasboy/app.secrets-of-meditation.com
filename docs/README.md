@@ -5,7 +5,6 @@ Start with [the handover](../HANDOVER.md). This is a working record distilled fr
 | Question | Read first |
 |---|---|
 | What was approved, and why? | [Decisions](decisions/DECISIONS.md) · [Origins](decisions/HISTORY.md) |
-| What is still open? | [Ideas](decisions/IDEAS.md) · [Chanting brief](audio/CHANTING.md) · [Roadmap](../ROADMAP.md) |
 | What should it look like? | [Design rules](../DESIGN.md) · [Screen gallery](design/README.md) · [Screen wording](design/SCREEN-TEXT.md) · [Brand](design/BRANDING.md) |
 | What happens during practice? | [Principles](../PHILOSOPHY.md) · [Exercise guide](meditation/EXERCISES.md) · [Guidance](meditation/GUIDANCE.md) · [Timing](meditation/TIMELINE.md) |
 | What exactly is said? | [Narration](meditation/NARRATION.md) · [12 timed scripts](meditation/plans/README.md) · [Voice text JSON](audio/voice-text.json) |

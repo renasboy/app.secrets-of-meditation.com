@@ -6,7 +6,9 @@
 
 This documentation-only checkpoint starts at GitHub main `b454b55` (Sign Script), following the owner's rewritten 0.11.1 history. The existing app tag points at `76798c8`. Old chat hashes are obsolete. No app build, new tag or release is needed to incorporate these docs. If this bundle is ahead of GitHub, keep its docs when continuing. Check for newer upstream commits before editing.
 
-Read [AGENTS.md](AGENTS.md) and [the documentation map](docs/README.md). For the next conversation, the owner wants to evaluate chanting first. Read [the listening brief](docs/audio/CHANTING.md) and wait for the recordings. The old AUM and all current settings stay in place until approval. Keep communication short.
+Read [AGENTS.md](AGENTS.md) and [the documentation map](docs/README.md). Keep communication short.
+
+Known issue: the release test fixture still uses DOWNLOADS instead of releases. See [the verified diagnosis](docs/development/WORKFLOW.md#known-test-mismatch-at-handover). Fix those test paths in the next code update.
 
 The owner tests on Android and uses Debian. The S24 FE was the main test phone. The S8 also ran the app, with some scrolling and harder duration dragging. Larger invisible targets and wake-and-drag were subsequently implemented. The owner approved 0.11.1. No blanket device or store certification is implied.
 

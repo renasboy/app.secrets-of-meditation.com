@@ -41,3 +41,7 @@ Record the exact signed APK checksum in checksums/ with its bare filename, e.g. 
 The first command packages committed main, HEAD and reachable version tags. It creates a lightweight tag inside an isolated clone and backs up a differing previous bundle. The dry run checks local inputs. The last command publishes and is for the owner unless explicitly authorized. It needs Git push access, authenticated GitHub CLI and the enabled Prepare release workflow. It pushes main and the tag together, waits for the draft, uploads the tested APK, downloads and verifies it, then publishes. Versions beginning with 0 are prereleases. Retry the same command after an interruption. Do not force-push, move published tags or replace a conflicting asset blindly.
 
 A squash changes commit IDs even when the app is identical. Before publication compare trees and regenerate from the owner's actual approved commit if necessary. After publication move forward with a new version. Keep downloads, private files and output packages outside tracked source. Do not use the release script for a documentation-only bundle.
+
+## Known test mismatch at handover
+
+At upstream b454b55, tools/release.py reads releases/ but tests/test_release.py still creates fixtures in DOWNLOADS/. The five release simulations fail as checked in. All five passed in a disposable copy with only those four fixture paths updated. Carry that test correction into the next code change. This documentation snapshot intentionally leaves scripts and tests untouched.
