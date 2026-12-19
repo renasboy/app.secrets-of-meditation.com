@@ -1,0 +1,55 @@
+name: Prepare release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag (for example v0.10.2)
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    if: github.event_name == 'workflow_dispatch' || github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: release-${{ inputs.tag || github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - name: Prepare the draft and release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Expected a version tag such as v0.10.2" >&2
+            exit 1
+          fi
+
+          # Include drafts so reruns preserve any uploaded APK and edited notes.
+          existing=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
+          if grep -Fxq "$TAG" <<< "$existing"; then
+            echo "A release or draft for $TAG already exists."
+            exit 0
+          fi
+
+          version="${TAG#v}"
+          flags=(--verify-tag --draft --title "$version" --generate-notes)
+          if [[ "$version" == 0.* ]]; then
+            flags+=(--prerelease)
+          fi
+          gh release create "$TAG" "${flags[@]}"
+
+          {
+            echo "Draft $version is ready."
+            printf 'Attach the signed file `app.secrets-of-meditation.com-%s.apk` and review the notes before publishing.\n' "$version"
+          } >> "$GITHUB_STEP_SUMMARY"
