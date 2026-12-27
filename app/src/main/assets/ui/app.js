@@ -176,7 +176,7 @@ function home(){
 
 function other(){minutePicker(false)}
 function minutePicker(interval){
- const low=interval?5:15,high=interval?60:180,start=interval?(p.interval>0&&p.interval!==15?p.interval:p.lastInterval||10):(p.other||p.minutes)
+ const low=interval?5:15,high=interval?60:180,start=interval?(p.interval>0?p.interval:p.lastInterval||10):(p.other||p.minutes)
  const id=interval?'every':'mins'
  sheet(interval?'Custom interval':'Other duration','<p class="center">'+(interval?'Every ':'')+low+' min to '+high+' min</p><div class="wheels single"><div id="'+id+'"></div></div><p id="err"></p>'+footer('Apply',interval?'applyInterval()':'applyMinutes()'),interval?intervals:null)
  const el=$('#'+id)
@@ -491,7 +491,7 @@ function about(){
  <div class="thought">Silence is priceless.<br>It costs zero bytes.</div>
  <p>Created with love by<br><strong>Ego Programus and GPT-6.3 Astra</strong></p>
  </div>`+row('credits()','Sound credits','CarlosCarty')+
- '<p class="center imprint">GPLv3 · Version '+esc(p.version||'0.11.1')+'<br>Copyleft 🄯 '+new Date().getFullYear()+' · Ego Programus</p>'
+ '<p class="center imprint">GPLv3 · Version '+esc(p.version||'0.12.0')+'<br>Copyleft 🄯 '+new Date().getFullYear()+' · Ego Programus</p>'
 }
 function credits(){sheet('AUM · CarlosCarty','<p class="wrap">OM AUM MANTRA MALE CHANT Bb by CarlosCarty<br>https://freesound.org/people/CarlosCarty/sounds/522687/<br><br>Creative Commons Attribution 4.0<br>https://creativecommons.org/licenses/by/4.0/<br><br>Adapted for pitch, vowel tone, timing, stereo space, fades and Opus encoding.</p>'+footer('Done','hide()'))}
 const keys=['Voice','Chime','AUM']
@@ -503,14 +503,14 @@ function sound(){
 function volume(i,v){$('#v'+i).textContent=v+'%';let k='vol'+keys[i];p[k]=v;Native.save(JSON.stringify({[k]:v}))}
 function listen(i){if(session&&!session.paused){sheet('Preview sound','<p>Pause the session to preview sounds.</p>'+footer('Done','hide()'));return}act('sample',preview===keys[i]?'':keys[i])}
 
-function bellName(n){return n===-1?'Off':n===0?'Between exercises':'Every '+n+' min'}
+function bellName(n){return n===-1?'Off':n===0?'Between exercises':'Custom interval (every '+n+' min)'}
 function intervals(){
- let custom=p.interval>0&&p.interval!==15
- pick('Interval chimes',['Between exercises','Every 15 min',custom?'Custom · '+p.interval+' min':'Custom interval','Off'],custom?2:[0,15,null,-1].indexOf(p.interval),'setIntervalChoice')
+ let custom=p.interval>0
+ pick('Interval chimes',['Between exercises',custom?bellName(p.interval):'Custom interval','Off'],custom?1:p.interval===0?0:2,'setIntervalChoice')
 }
 function setIntervalChoice(i){
- if(i===2)return minutePicker(true)
- save({interval:[0,15,0,-1][i],selected:''});draw()
+ if(i===1)return minutePicker(true)
+ save({interval:[0,0,-1][i],selected:''});draw()
 }
 function applyInterval(){let n=$('#every').valueNow();save({interval:n,lastInterval:n,selected:''});draw()}
 function presetLabel(id){if(id===null)return 'Choose a preset';let a=p.presets.find(x=>x.id===id);return (a?a.duration:p.minutes)+' min – '+(a?esc(a.name):'Current practice')}

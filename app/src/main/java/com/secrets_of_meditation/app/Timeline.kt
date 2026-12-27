@@ -27,13 +27,14 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
         when(id){
             0->{
                 val warm=len-111
-                if(len>=225 && level==2)script("2 quiet 16 pen 30 seat 45 posture 57 relax 71 eyes 81 leave 96 hurry 109 time")
+                if(len>=225 && level==2)script("2 quiet 16 pen 30 seat 45 posture 57 relax 68 adjust 79 eyes 87 leave 99 hurry 111 time")
                 else{
                     if(level>0)say(2,"quiet")
                     say(16,"seat")
                     if(level>0)say(32,"relax")
-                    say(45,"eyes")
-                    say(warm-14,"time")
+                    say(43,"adjust")
+                    say(53,"eyes")
+                    say(maxOf(59,warm-14),"time")
                 }
                 say(warm,"palms")
                 say(warm+7,"rub")
@@ -42,7 +43,7 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                 say(warm+36,"rub_arms")
                 say(warm+44,"rub_body")
                 say(warm+56,"prepare_hands")
-                say(warm+66,"lift_heart")
+                say(warm+64,"lift_heart")
                 say(warm+75,"throat_lift")
                 say(warm+83,"eye_lift")
                 say(warm+91,"crown_lift")
@@ -50,6 +51,7 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
             }
             2->{
                 say(14,"first_scan")
+                say(24,"one_by_one")
                 val both=r.direction==2
                 val budget=(len-56)/(if(both)2 else 1)
                 val route=when{
@@ -62,27 +64,41 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                     r.direction==1 || r.direction==3 && reverse->route.reversed()
                     else->route
                 }
-                fun scanAt(i:Int)=27+(len-55)*i/path.size
-                path.forEachIndexed{i,name->
-                    val at=scanAt(i)
-                    say(at,"part_$name",.70f)
-                    // Leave 2–3 seconds after the recorded body part and room after the reminder.
-                    val delay=when(name){
-                        "hips","back","shoulders","jaw"->4
-                        "brow"->5
-                        else->0
+                // Reserve time for each spoken reminder before sharing the remaining silence.
+                val span=len-28-36
+                val reminders=path.mapIndexed { i,name ->
+                    val next=path.getOrNull(i+1)
+                    when {
+                        name in listOf("hands","fingertips") && next in listOf("neck","head") -> "up_arms"
+                        name in listOf("neck","head") && next in listOf("hands","fingertips") -> "down_arms"
+                        level==2 && name in listOf("hips","back","shoulders","jaw","brow","face") -> "tension_dissolve"
+                        level==1 && name in listOf("hips","shoulders","face") -> "tension_dissolve"
+                        else -> null
                     }
-                    if(level==2 && delay>0 && scanAt(i+1)-at>=delay+5)
-                        say(at+delay,"tension_dissolve",.64f)
+                }
+                val extra=reminders.count{it!=null}*12
+                val include=span-extra>=path.size*6
+                val shared=if(include)span-extra else span
+                var reserved=0
+                path.forEachIndexed{i,name->
+                    val at=36+shared*i/path.size+reserved
+                    say(at,"part_$name",.70f)
+                    val cue=reminders[i]
+                    if(include && cue!=null){
+                        val delay=if(cue!="tension_dissolve") shared/path.size else 8
+                        say(at+delay,cue,.64f)
+                        reserved+=12
+                    }
                 }
                 if(level>0)say(len-26,"whole_body")
                 say(len-18,"rest")
                 if(level==2)say(len-12,"warmth",.66f)
             }
             3->{
-                if(level==2 && len>=210)script("16 breathe 29 gentle_control 43 pace 65 invitation 75 and_out 106 longer 140 next 150 release 186 steady",.70f)
+                if(level==2 && len>=210)script("16 breathe 29 gentle_control 43 pace 65 invitation 75 and_out 106 longer 140 next 150 release 168 exhale_release 186 steady",.70f)
                 else{
                     script("15 gentle_control 29 pace 48 invitation 58 and_out",.68f)
+                    say(73,"exhale_release",.65f)
                     if(level>0)say(89,"longer",.68f)
                     if(level>0 && len>=160)say(133,"steady",.65f)
                 }
@@ -112,7 +128,7 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                 script("15 natural_flow 29 locate",.65f)
                 val offset=when{
                     level==2 && free>=370->{
-                        script("47 belly_chest 60 nose_tip 78 choose 100 appear 111 past 124 future 145 wandering 161 empty 182 acknowledge 204 allow 224 present 256 noticed 287 paper 305 resume 339 quietly",.62f)
+                        script("47 belly_chest 60 nose_tip 78 choose 100 appear 111 past 124 future 145 wandering 182 acknowledge 204 allow 224 present 256 noticed 287 paper 339 quietly",.62f)
                         358
                     }
                     level>0 && free>=175->{
@@ -120,7 +136,7 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                         155
                     }
                     else->{
-                        if(level>0)say(47,"wandering",.62f)
+                        say(47,"wandering",.62f)
                         say(65,"present",.62f)
                         85
                     }
@@ -138,15 +154,16 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                     stages[(start+rest)*1000L]="Quiet rest"
                     // Protect a stretch of quiet before a soft reprise and the final 10 s.
                     val reprise=when{
-                        m>=45 && len-rest>=115->2
+                        m>=45 && len-rest>=115->3
                         m>=30 && len-rest>=70->1
                         else->0
                     }
                     if(reprise>0){
                         val first=len-30*reprise
                         stages[(start+first)*1000L]="AUM"
-                        if(reprise==2)say(first,"aum",.35f)
-                        say(len-30,"aum",if(reprise==2).18f else .22f)
+                        if(reprise==3)say(first,"aum",.35f)
+                        if(reprise==3)say(first+30,"aum",.26f)
+                        say(len-30,"aum",if(reprise==3).18f else .22f)
                         stages[(start+len-10)*1000L]="Quiet rest"
                     }
                 }
@@ -186,5 +203,15 @@ fun Plan.softened(total:Long):Plan{
             }
         }
         cue.copy(volume=cue.volume*factor)
+    })
+}
+
+// Eligibility is based on completed practice time at session start.
+fun Plan.withInvitation(totalMs:Long,heard:Int):Plan{
+    if(totalMs<3000L*60000 || heard>=3)return this
+    val closing=stages.entries.find{it.value=="Closing"}?.key ?: return this
+    return copy(events=events.flatMap { cue ->
+        if(cue.clip=="open")listOf(cue.copy(at=closing+94000),Cue(closing+104000,"independent",.66f))
+        else listOf(cue)
     })
 }

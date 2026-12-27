@@ -54,6 +54,7 @@ class Practice:Service() {
         val opening=i.getIntExtra("opening",0)
         val rule=IntArray(7){prefs.getInt("level$it",-1).let{n->if(n<0)prefs.getInt("guidance",2) else n}}
         val selected=program(duration,opening>0,guided,r,prefs.getBoolean("reverse",false),rule)
+            .withInvitation(prefs.getLong("total",0),prefs.getInt("invitations",0))
         stages.clear()
         stages.putAll(selected.stages)
         guidanceLevels=rule
@@ -160,8 +161,10 @@ class Practice:Service() {
             p.setOnErrorListener { _,_,_->issue="Audio unavailable"; true }
             p.prepare()
             p.start()
+            if(cue.clip=="independent" && gain>0f)invited=true
         }catch(e:Exception){ issue="Audio unavailable";p.release();audio=null }
     }
+    private var invited=false
     private val tick=object:Runnable{
         override fun run(){
             if(done || clock.paused) return
@@ -173,6 +176,7 @@ class Practice:Service() {
             }
             if(t>=clock.total){
                 done=true
+                if(invited)prefs.edit().putInt("invitations",prefs.getInt("invitations",0)+1).apply()
                 prefs.edit().putLong("total",prefs.getLong("total",0)+clock.active(now())).apply()
                 val level=prefs.getInt("guidance",2)
                 val practice=prefs.getLong("progress",0)+clock.active(now())

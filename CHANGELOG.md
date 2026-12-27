@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 · build 27 · listening candidate
+
+- Revised preparation, warm-up, body awareness, breath, light and mind cues. Added pauses and a transition from the hands.
+- Separated custom chimes from exercise boundaries and added a third closing AUM for long practices.
+- Added three invitations to practice independently after 3,000 minutes.
+
 ## 0.11.1
 
 - Re-recorded the rising light instruction with “As you breathe in” using the same voice blend and speed.

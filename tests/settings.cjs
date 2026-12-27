@@ -23,3 +23,22 @@ for(const dark of [true,false]){
  }
 }
 console.log("Passed defaults, existing settings, mute, visualization, overrides")
+run('session=null; pick=(title,choices,index)=>globalThis.menu={choices,index}; draw=()=>{}')
+for(const [interval,index] of [[0,0],[15,1],[27,1],[-1,2]]){
+ data.interval=interval
+ const menu=run('read(); intervals(); menu')
+ assert.equal(menu.index,index)
+ assert.deepEqual([...menu.choices],['Between exercises',interval>0?'Custom interval (every '+interval+' min)':'Custom interval','Off'])
+ if(interval>0)assert.ok(run('sound()').includes(menu.choices[1]))
+}
+run('setIntervalChoice(0)')
+assert.equal(data.interval,0)
+run('setIntervalChoice(2)')
+assert.equal(data.interval,-1)
+run('minutePicker=flag=>flag')
+assert.equal(run('setIntervalChoice(1)'),true)
+el('#every').valueNow=()=>15
+run('applyInterval()')
+assert.equal(data.interval,15)
+assert.equal(data.lastInterval,15)
+console.log("Passed interval menu, 15-minute migration and selection")

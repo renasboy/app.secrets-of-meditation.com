@@ -11,7 +11,7 @@ data class Preset(val id:String,val name:String,val duration:Int,val guided:Bool
         val edit=c.prefs.edit().putString("recipe",recipe.encode()).putBoolean("guided",guided)
             .putInt("minutes",duration).putInt("opening",chant).putBoolean("mindAum",mind).putString("selected",id).putInt("interval",interval)
         edit.putString("bgParts",bgParts)
-        if(interval>0 && interval!=15)edit.putInt("lastInterval",interval)
+        if(interval>0)edit.putInt("lastInterval",interval)
         if(bg>=0)edit.putInt("bg",bg)
         if(duration !in listOf(15,30,45,60))edit.putInt("other",duration)
         edit.apply()

@@ -24,3 +24,11 @@ Use this record to settle ambiguous design questions. Later explicit corrections
 | Release | Test an APK before tagging. Keep the matching source, signing identity and checksum recoverable. | A broken conversation previously cost access to source. Git history and owner-controlled backups are essential. |
 
 Avoid introducing a file picker, mandatory onboarding, breathing animation, continuous narration, extra configuration for inhalation ratios or artwork in the timer. Reconsider only with a specific need.
+
+## 0.12.0 listening candidate
+
+After the 60-minute trials, separate boundary bells from custom intervals. A stored 15 becomes a custom 15. Keep the final timer bell unless Off is selected. Custom intervals still skip protected passages and nearby speech. Check the Minimal body scan with Between exercises selected.
+
+Use the upward arm transition only when approaching the neck or head from the hands. On the way down, follow the arms toward the hands. Pick the cue from adjacent body labels on each pass. Leave eight seconds from the body label onset to an exhale reminder. Long practices with AUM enabled use three return chants when at least 115 seconds remain after the main series. Short manual allocations retain the shorter fallback.
+
+After 3,000 completed minutes invite independent practice before thanks in three completed guided sessions where the cue starts with voice volume above zero. Silent timers, skipped cues and sessions without Closing do not consume invitations. These are listening choices awaiting device feedback.

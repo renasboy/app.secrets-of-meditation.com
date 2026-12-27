@@ -78,7 +78,7 @@ class Main : Activity() {
             edit.apply()
         }
         val interval = prefs.getInt("interval", 0)
-        if (interval > 0 && interval != 15) {
+        if (interval > 0) {
             val limited = interval.coerceIn(5, 60)
             prefs.edit().putInt("interval", limited).putInt("lastInterval", limited).apply()
         }
