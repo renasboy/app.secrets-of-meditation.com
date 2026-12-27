@@ -682,7 +682,6 @@ Between exercises
 Done
 Interval chimes
 Between exercises
-Every 15 min
 Custom interval
 Off
 ```
@@ -801,7 +800,7 @@ Ego Programus and GPT-6.3 Astra
 Sound credits
 CarlosCarty
 
-GPLv3 · Version 0.11.1
+GPLv3 · Version 0.12.0
 Copyleft 🄯 2026 · Ego Programus
 ```
 
@@ -829,7 +828,7 @@ Ego Programus and GPT-6.3 Astra
 Sound credits
 CarlosCarty
 
-GPLv3 · Version 0.11.1
+GPLv3 · Version 0.12.0
 Copyleft 🄯 2026 · Ego Programus
 
 AUM · CarlosCarty

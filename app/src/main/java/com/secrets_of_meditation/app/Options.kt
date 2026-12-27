@@ -24,12 +24,12 @@ fun Plan.withIntervals(total:Long,minutes:Int):Plan{
     if(minutes == -1) return copy(events=events.filterNot { it.clip == "rin" })
     if(minutes !in intervals) return this
     val period=minutes*60000L
-    val combined=events.toMutableList()
+    val combined=events.filterNot { it.clip=="rin" && it.at<total }.toMutableList()
     val boundaries=stages.keys+total
     val closing=stages.entries.find{it.value=="Closing"}?.key?:total
     for(at in period until closing step period){
         if(boundaries.any{kotlin.math.abs(it-at)<30000L})continue
-        if(events.any{it.at in (at-25000L)..(at+18000L)})continue
+        if(combined.any{it.at in (at-25000L)..(at+18000L)})continue
         if(stages.filterKeys{it<=at}.values.lastOrNull() in listOf("AUM","Quiet rest","Preparation","Closing"))continue
         combined+=Cue(at,"rin",.27f)
     }

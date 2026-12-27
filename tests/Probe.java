@@ -35,6 +35,7 @@ public class Probe {
         Plan raw = TimelineKt.program(min, chant, guided, recipe, reverse, rules);
         Plan mixed = TimelineKt.softened(OptionsKt.withIntervals(raw,total,interval),total);
         validate(name, total, raw);
+        validate(name, total, TimelineKt.withInvitation(raw,180000000L,0));
         validate(name, total, mixed);
         var ambient = AmbienceKt.soundWindows(mixed.getStages(),total,15,"");
         var specific = AmbienceKt.soundWindows(mixed.getStages(),total,5,"1,-1,3,7,0,9,15,0");
