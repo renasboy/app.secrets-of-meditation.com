@@ -32,12 +32,12 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                     if(level>0)say(2,"quiet")
                     say(16,"seat")
                     if(level>0)say(32,"relax")
-                    say(43,"adjust")
-                    say(53,"eyes")
+                    if(level>0)say(43,"adjust")
+                    if(level>0)say(53,"eyes")
                     say(maxOf(59,warm-14),"time")
                 }
                 say(warm,"palms")
-                say(warm+7,"rub")
+                say(warm+7,if(level==0)"rub_short" else "rub")
                 say(warm+20,"rub_face")
                 if(level==2)say(warm+27,"head")
                 say(warm+36,"rub_arms")
@@ -47,11 +47,11 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                 say(warm+75,"throat_lift")
                 say(warm+83,"eye_lift")
                 say(warm+91,"crown_lift")
-                say(warm+99,"lower")
+                say(warm+101,"lower")
             }
             2->{
                 say(14,"first_scan")
-                say(24,"one_by_one")
+                if(level>0)say(24,"one_by_one")
                 val both=r.direction==2
                 val budget=(len-56)/(if(both)2 else 1)
                 val route=when{
@@ -80,24 +80,31 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                 val include=span-extra>=path.size*6
                 val shared=if(include)span-extra else span
                 var reserved=0
+                var releases=0
                 path.forEachIndexed{i,name->
                     val at=36+shared*i/path.size+reserved
                     say(at,"part_$name",.70f)
                     val cue=reminders[i]
                     if(include && cue!=null){
                         val delay=if(cue!="tension_dissolve") shared/path.size else 8
-                        say(at+delay,cue,.64f)
+                        // Keep the original time slot even when Minimal leaves it silent.
+                        if(cue=="tension_dissolve"){
+                            val line=if(releases++<3)"tension_area" else "tension_dissolve"
+                            say(at+delay,line,.64f)
+                        }else if(level>0 || cue!="up_arms")say(at+delay,cue,.64f)
                         reserved+=12
                     }
                 }
                 if(level>0)say(len-26,"whole_body")
-                say(len-18,"rest")
+                if(level>0)say(len-18,"rest")
                 if(level==2)say(len-12,"warmth",.66f)
             }
             3->{
                 if(level==2 && len>=210)script("16 breathe 29 gentle_control 43 pace 65 invitation 75 and_out 106 longer 140 next 150 release 168 exhale_release 186 steady",.70f)
                 else{
-                    script("15 gentle_control 29 pace 48 invitation 58 and_out",.68f)
+                    say(15,"gentle_control",.68f)
+                    if(level>0)say(29,"pace",.68f)
+                    script("48 invitation 58 and_out",.68f)
                     say(73,"exhale_release",.65f)
                     if(level>0)say(89,"longer",.68f)
                     if(level>0 && len>=160)say(133,"steady",.65f)
@@ -112,6 +119,7 @@ fun program(m:Int,chant:Boolean,guided:Boolean,r:Recipe,reverse:Boolean,rule:Int
                 fun lightAt(i:Int)=15+(len-15)*i/path.size
                 path.forEachIndexed{i,name->
                     val at=lightAt(i)
+                    if(name=="column" && (level==0 || (m==15 && level==1)))return@forEachIndexed
                     say(at,name,.67f)
                     if(name=="top" && level>0 && lightAt(i+1)-at>=17){
                         // "top" lasts 4.8 s, "filled_light" lasts 3.0 s.

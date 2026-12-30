@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0 · build 28 · listening candidate
+
+- Left more silence in Minimal and omitted the final column of light in 15-minute Moderate guidance.
+- Added two seconds before lowering the hands. Shortened repeated body scan and light instructions and revised the rest and steady pace cues.
+
 ## 0.12.0 · build 27 · listening candidate
 
 - Revised preparation, warm-up, body awareness, breath, light and mind cues. Added pauses and a transition from the hands.

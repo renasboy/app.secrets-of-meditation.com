@@ -800,7 +800,7 @@ Ego Programus and GPT-6.3 Astra
 Sound credits
 CarlosCarty
 
-GPLv3 · Version 0.12.0
+GPLv3 · Version 0.13.0
 Copyleft 🄯 2026 · Ego Programus
 ```
 
@@ -828,7 +828,7 @@ Ego Programus and GPT-6.3 Astra
 Sound credits
 CarlosCarty
 
-GPLv3 · Version 0.12.0
+GPLv3 · Version 0.13.0
 Copyleft 🄯 2026 · Ego Programus
 
 AUM · CarlosCarty

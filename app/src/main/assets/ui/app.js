@@ -491,7 +491,7 @@ function about(){
  <div class="thought">Silence is priceless.<br>It costs zero bytes.</div>
  <p>Created with love by<br><strong>Ego Programus and GPT-6.3 Astra</strong></p>
  </div>`+row('credits()','Sound credits','CarlosCarty')+
- '<p class="center imprint">GPLv3 · Version '+esc(p.version||'0.12.0')+'<br>Copyleft 🄯 '+new Date().getFullYear()+' · Ego Programus</p>'
+ '<p class="center imprint">GPLv3 · Version '+esc(p.version||'0.13.0')+'<br>Copyleft 🄯 '+new Date().getFullYear()+' · Ego Programus</p>'
 }
 function credits(){sheet('AUM · CarlosCarty','<p class="wrap">OM AUM MANTRA MALE CHANT Bb by CarlosCarty<br>https://freesound.org/people/CarlosCarty/sounds/522687/<br><br>Creative Commons Attribution 4.0<br>https://creativecommons.org/licenses/by/4.0/<br><br>Adapted for pitch, vowel tone, timing, stereo space, fades and Opus encoding.</p>'+footer('Done','hide()'))}
 const keys=['Voice','Chime','AUM']

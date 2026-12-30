@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 : "${ANDROID_JAR:?Set ANDROID_JAR to the platform android-35/android.jar}"
 stdlib="${KOTLIN_STDLIB:-$(dirname "$(readlink -f "$(command -v kotlinc)")")/../lib/kotlin-stdlib.jar}"
 test -f "$stdlib" || { echo "Set KOTLIN_STDLIB to kotlin-stdlib.jar" >&2; exit 1; }
-python3 tools/voice012.py --check
+python3 tools/voice012.py --013 --check
 src=app/src/main
 out=build/local
 mkdir -p "$out"
@@ -15,7 +15,7 @@ mkdir "$tmp"/{classes,gen,dex}
 sed 's/<manifest /<manifest package="com.secrets_of_meditation.app.restore" /' "$src/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
 aapt2 compile --dir "$src/res" -o "$tmp/res.zip"
 aapt2 link -I "$ANDROID_JAR" --manifest "$tmp/AndroidManifest.xml" \
-    --min-sdk-version 26 --target-sdk-version 35 --version-code 27 --version-name 0.12.0 \
+    --min-sdk-version 26 --target-sdk-version 35 --version-code 28 --version-name 0.13.0 \
     --java "$tmp/gen" --custom-package com.secrets_of_meditation.app \
     -o "$tmp/package.apk" "$tmp/res.zip"
 java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -Xlint:-options \

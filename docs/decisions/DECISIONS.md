@@ -32,3 +32,7 @@ After the 60-minute trials, separate boundary bells from custom intervals. A sto
 Use the upward arm transition only when approaching the neck or head from the hands. On the way down, follow the arms toward the hands. Pick the cue from adjacent body labels on each pass. Leave eight seconds from the body label onset to an exhale reminder. Long practices with AUM enabled use three return chants when at least 115 seconds remain after the main series. Short manual allocations retain the shorter fallback.
 
 After 3,000 completed minutes invite independent practice before thanks in three completed guided sessions where the cue starts with voice volume above zero. Silent timers, skipped cues and sessions without Closing do not consume invitations. These are listening choices awaiting device feedback.
+
+## 0.13.0 listening candidate
+
+Keep the existing time slots when omitting Minimal cues and the 15-minute Moderate column. The upward transition stays silent in Minimal. The reverse transition remains. Use the full exhale cue for the first three scheduled reminders across both passes, then the short master. Use the breath-cycle prefix only below and at the navel. Move the instruction to lower the hands two seconds later within Preparation.
