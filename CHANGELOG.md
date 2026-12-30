@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased tooling
+
+- Publish the locally signed APK from synchronized main without creating or importing a Git bundle.
+
 ## 0.13.0 · build 28 · listening candidate
 
 - Left more silence in Minimal and omitted the final column of light in 15-minute Moderate guidance.

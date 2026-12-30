@@ -20,27 +20,25 @@ Build 26 uses the same application ID and preview certificate as 0.10.2 and 0.11
 
 ## Exchanging updates
 
-Test the signed candidate on a phone first. After approval, the maintainer receives a Git bundle with a lightweight version tag on its main commit. Keep the bundle and the tested APK together in the ignored `DOWNLOADS/` directory. For example, 0.11.1 uses `app.secrets-of-meditation.com-0.11.1.bundle` and `app.secrets-of-meditation.com-0.11.1.apk`.
-
-### Local scripts
-
-Use [the current workflow](docs/development/WORKFLOW.md) for signing, bundling and publication. The repository includes all three scripts. Release artifacts belong under `releases/`. For a documentation-only handover, use ordinary Git fetch and fast-forward. Keep application release tags reserved for approved APKs.
+Pull the latest commits on `main` and keep APKs in the ignored `releases/` directory. [Signing instructions](docs/development/WORKFLOW.md) cover the preview key and Android tools. Sign with `./sign.sh 0.13.0` if needed. Install and test the signed APK before approving it.
 
 ### Publishing an approved version
 
-Use Git, Python 3 and GitHub CLI. Authenticate once with `gh auth login` and make sure Git can push to origin. Leave the **Prepare release** workflow enabled. A local check with `./release.sh 0.11.1 --dry-run` verifies the bundle and APK without moving branches or tags or contacting GitHub.
-
-For a real release, run one command from main with the approved version number.
+Use a clean checkout of the tested version on `main`. Keep `apksigner` and `aapt2` or `aapt` on PATH. The local check reads `releases/app.secrets-of-meditation.com-0.13.0.apk` and prints its SHA-256. Compare it with the output from signing. No GitHub connection or bundle is needed for this check.
 
 ```bash
-./release.sh 0.11.1
+./release.sh 0.13.0 --dry-run
 ```
 
-The script fast-forwards main and pushes main and the approval tag together. Actions prepares the draft and notes. The script waits, uploads the exact signed APK, downloads the asset for a size and SHA-256 check, and publishes only after verification. Versions beginning with 0 are marked as prereleases. The script prints the public link after GitHub confirms publication. Signing stays separate. Only Git history, the tag and the approved APK are sent.
+For publication, authenticate with `gh auth login`, enable Git push access to origin and leave **Prepare release** enabled. Run the following only after approval.
+
+```bash
+./release.sh 0.13.0
+```
+
+The publisher checks that GitHub and local `main` match, then pushes only the lightweight version tag. Actions prepares the draft and notes. The script uploads the signed APK, downloads it for size and SHA-256 verification, then publishes. Versions beginning with 0 are prereleases.
 
 If interrupted, rerun the same command. Matching uploads are reused. The script stops on a conflicting asset, mismatched tag, checksum failure or diverging history. Check Actions if no draft appears within five minutes. To recreate a missing draft after a failed run, dispatch **Prepare release** on main with the existing tag as input.
-
-For later versions the script also imports the new approved bundle, so the first-use commands can be skipped.
 
 ## Build from Kotlin
 

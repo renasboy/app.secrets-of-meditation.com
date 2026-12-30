@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Run from the checkout root with python3 releases/release.py VERSION [--dry-run]."""
+"""Run from the checkout root with ./release.sh VERSION [--dry-run]."""
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess as sp
 import sys
 import tempfile
@@ -49,33 +50,47 @@ def git(*args, **kw):
     return command("git", *args, **kw).decode().strip()
 
 
+# Same preview identity as sign.sh. Verify the exact snapshot used for upload.
+CERT = "319694f3edba2a4d6b8febe7237fbf79c7a79cde19c3231166f899190264a045"
+
+
+def verify_apk(apk, version, code):
+    report = command("apksigner", "verify", "--verbose", "--print-certs", str(apk),
+                     label="Checking the APK signature (use the signed output of sign.sh)").decode().splitlines()
+    require("Number of signers: 1" in report and
+            f"Signer #1 certificate SHA-256 digest: {CERT}" in report,
+            "Expected the single Meditation preview signing certificate.")
+    aapt = shutil.which("aapt2") or "aapt"
+    info = command(aapt, "dump", "badging", str(apk), label="Reading APK metadata").decode()
+    package = next((line for line in info.splitlines() if line.startswith("package: ")), "")
+    require("name='com.secrets_of_meditation.app.restore'" in package.split(),
+            "Wrong APK application ID.")
+    require(f"versionName='{version}'" in package.split() and f"versionCode='{code}'" in package.split(),
+            "APK version or build number differs from main.")
+
+
 def approved(version, tag, dest):
-    """Import objects without moving main or creating a local tag until verified."""
-    filename = f"{NAME}-{version}"
-    source = Path("releases")
-    bundle = source / (filename + ".bundle")
-    file = source / (filename + ".apk")
-    for path in (bundle, file):
-        require(path.is_file(), f"Missing {path}.")
+    file = Path("releases") / f"{NAME}-{version}.apk"
+    require(file.is_file(), f"Missing {file}. Run ./sign.sh {version} first.")
     require(git("branch", "--show-current") == "main", "Switch to main first.")
     require(not git("status", "--porcelain", "--untracked-files=no"), "Commit or stash local edits first.")
-    git("bundle", "verify", str(bundle), label="Checking the bundle")
-    heads = {ref: oid for oid, ref in (line.split() for line in
-             git("bundle", "list-heads", str(bundle)).splitlines())}
-    target = heads.get("refs/heads/main")
-    require(target and target == heads.get("refs/tags/" + tag),
-            f"Missing approval tag {tag} on the bundle's main commit.")
-    git("fetch", "--no-tags", "--no-write-fetch-head", str(bundle), "refs/heads/main")
-    git("merge-base", "--is-ancestor", "HEAD", target, label="Fast-forward check for main")
-    local = git("tag", "--list", tag)
-    if local:
+    target = git("rev-parse", "HEAD")
+    gradle = git("show", f"{target}:app/build.gradle")
+    require(re.search(rf"""(?m)^\s*versionName\s+['"]{re.escape(version)}['"]\s*$""", gradle),
+            "Requested version differs from main's app/build.gradle.")
+    code = re.search(r"(?m)^\s*versionCode\s+(\d+)\s*$", gradle)
+    require(code, "Cannot read versionCode from app/build.gradle.")
+    if git("tag", "--list", tag):
         require(git("rev-parse", "refs/tags/" + tag) == target, f"Local tag {tag} differs. Stopping.")
-    expected = git("show", f"{target}:checksums/{file.name}.sha256", label="Reading the approved APK checksum")
     data = file.read_bytes()
+    require(data, "Signed APK is empty.")
     sha = hashlib.sha256(data).hexdigest()
-    require(data and expected == f"{sha}  {file.name}", "APK checksum mismatch. Check the approved download.")
+    checksum = Path("checksums") / (file.name + ".sha256")
+    if checksum.exists():
+        require(checksum.read_text().strip() == f"{sha}  {file.name}", "APK checksum mismatch.")
     apk = dest / file.name
     apk.write_bytes(data)
+    verify_apk(apk, version, code.group(1))
     print(f"      {tag} at {target[:12]} · {len(data)/1048576:.2f} MiB · SHA-256 {sha}")
     return target, apk, sha
 
@@ -160,35 +175,39 @@ def publish(version, tag, apk, sha):
 
 
 def run(version, dry_run):
-    require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version), "Use a numeric version such as 0.11.0.")
+    require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version), "Use a numeric version such as 0.13.0.")
     tag = "v" + version
     with tempfile.TemporaryDirectory() as folder:
-        print("[1/6] Checking the approved bundle and signed APK")
+        print("[1/6] Checking main and the signed APK")
         target, apk, sha = approved(version, tag, Path(folder))
         if dry_run:
             print("Dry run complete. Branch, tags and GitHub are unchanged.")
             return
         allowed = {prefix + REPO + suffix for prefix in ("https://github.com/", "git@github.com:",
                    "ssh://git@github.com/") for suffix in ("", ".git")}
-        require(git("remote", "get-url", "--push", "--all", "origin") in allowed,
+        origin = git("remote", "get-url", "--push", "--all", "origin")
+        require(origin in allowed,
                 f"Expected a single origin for github.com/{REPO}.")
         command("gh", "auth", "status", "--hostname", "github.com", label="GitHub login check (gh auth login)")
-        print(f"[2/6] Fast-forwarding main and pushing {tag} to {REPO}")
-        git("merge", "--ff-only", target)
-        require(git("rev-parse", "HEAD") == target, "Wrong release commit.")
+        print(f"[2/6] Checking GitHub main and pushing {tag} to {REPO}")
         ref = "refs/tags/" + tag
+        refs = {name: oid for oid, name in (line.split() for line in
+                git("ls-remote", "--refs", origin, "refs/heads/main", ref).splitlines())}
+        require(refs.get("refs/heads/main") == target,
+                "Local and GitHub main differ. Sync main and confirm the tested version before retrying.")
+        require(ref not in refs or refs[ref] == target, f"Remote tag {tag} differs. Stopping.")
         if not git("tag", "--list", tag):
             git("update-ref", ref, target, "")
         require(git("rev-parse", ref) == target, "Wrong tag target.")
-        git("push", "--atomic", "--no-follow-tags", "origin", f"{target}:refs/heads/main",
-            f"{ref}:{ref}", label="Pushing main and the approval tag (check origin and Git credentials)")
+        git("push", "--no-follow-tags", "origin", f"{target}:{ref}",
+            label="Pushing the release tag (check origin and Git credentials)")
         publish(version, tag, apk, sha)
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(line_buffering=True)
-    options = argparse.ArgumentParser(prog="python3 releases/release.py", description=__doc__)
-    options.add_argument("version", help="Numeric version, e.g. 0.11.0")
+    options = argparse.ArgumentParser(prog="./release.sh", description=__doc__)
+    options.add_argument("version", help="Numeric version, e.g. 0.13.0")
     options.add_argument("--dry-run", action="store_true", help="Check locally without updating branches, tags or GitHub")
     args = options.parse_args()
     os.environ.update(GH_HOST="github.com", GH_PROMPT_DISABLED="1", GIT_TERMINAL_PROMPT="0")
